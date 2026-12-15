@@ -50,8 +50,11 @@ class Ringdown(torch.nn.Module):
             distance:
                 Distance to the source in Mpc
         Returns:
-            Tensors of cross and plus polarizations
+            Tensors of cross and plus polarizations, with
+            the dtype of `frequency`
         """
+
+        dtype = frequency.dtype
 
         # add dimension for calculating waveforms in batch
         frequency = frequency.view(-1, 1)
@@ -102,8 +105,9 @@ class Ringdown(torch.nn.Module):
         h_plus = a_plus * torch.cos(phase_term)
         h_cross = a_cross * torch.sin(phase_term)
 
-        # ensure the dtype is double
-        h_plus = h_plus.double()
-        h_cross = h_cross.double()
+        # the time-dependent terms are computed in float64 since
+        # self.times is float64; cast back to the input dtype
+        h_plus = h_plus.to(dtype)
+        h_cross = h_cross.to(dtype)
 
         return h_cross, h_plus

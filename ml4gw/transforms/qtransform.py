@@ -17,6 +17,22 @@ input on GPU.
 """
 
 
+def get_qs(qrange: list[float], mismatch: float) -> list[float]:
+    """
+    Determine the log-spaced values of Q to use for a set of
+    Q-transforms spanning ``qrange`` such that the fractional
+    mismatch between neighboring Q planes is at most ``mismatch``
+    """
+    deltam = 2 * (mismatch / 3.0) ** (1 / 2.0)
+    cumum = math.log(qrange[1] / qrange[0]) / 2 ** (1 / 2.0)
+    nplanes = int(max(math.ceil(cumum / deltam), 1))
+    dq = cumum / nplanes
+    return [
+        qrange[0] * math.exp(2 ** (1 / 2.0) * dq * (i + 0.5))
+        for i in range(nplanes)
+    ]
+
+
 class QTile(torch.nn.Module):
     """
     Compute the row of Q-tiles for a single Q value and a single
@@ -503,16 +519,7 @@ class QScan(torch.nn.Module):
         """
         Determine the values of Q to try for the set of Q-transforms
         """
-        deltam = 2 * (self.mismatch / 3.0) ** (1 / 2.0)
-        cumum = math.log(self.qrange[1] / self.qrange[0]) / 2 ** (1 / 2.0)
-        nplanes = int(max(math.ceil(cumum / deltam), 1))
-        dq = cumum / nplanes
-        qs = [
-            self.qrange[0] * math.exp(2 ** (1 / 2.0) * dq * (i + 0.5))
-            for i in range(nplanes)
-        ]
-
-        return qs
+        return get_qs(self.qrange, self.mismatch)
 
     def forward(
         self,

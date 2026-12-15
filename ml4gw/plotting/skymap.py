@@ -42,6 +42,42 @@ def _x_to_ra(x, center_ra: float, flip_ra: bool):
     return np.mod(center_ra - x if flip_ra else center_ra + x, 2 * np.pi)
 
 
+def _mollweide_axis(ax: Axes | None) -> Axes:
+    """Create a mollweide axis, or check that ``ax`` is one"""
+    if ax is None:
+        fig = plt.figure(figsize=(10, 6))
+        return fig.add_subplot(projection="mollweide")
+    if ax.name != "mollweide":
+        raise ValueError(
+            f"ax must use the 'mollweide' projection, not {ax.name!r}"
+        )
+    return ax
+
+
+def _mollweide_grid(resolution: tuple[int, int]):
+    """
+    Edges and centers of a regular ``(longitude, latitude)``
+    grid covering a mollweide axis
+    """
+    nx, ny = resolution
+    x_edges = np.linspace(-np.pi, np.pi, nx + 1)
+    y_edges = np.linspace(-np.pi / 2, np.pi / 2, ny + 1)
+    x = (x_edges[:-1] + x_edges[1:]) / 2
+    y = (y_edges[:-1] + y_edges[1:]) / 2
+    return x_edges, y_edges, x, y
+
+
+def _format_ra_axis(ax: Axes, center_ra: float, flip_ra: bool) -> None:
+    """Label longitude ticks with right ascension in hours"""
+    ticks = np.radians(np.arange(-150, 180, 30))
+    ax.set_xticks(ticks)
+    hours = np.round(np.degrees(_x_to_ra(ticks, center_ra, flip_ra)) / 15)
+    ax.set_xticklabels([f"{h % 24:.0f}h" for h in hours])
+    ax.set_xlabel("Right ascension")
+    ax.set_ylabel("Declination")
+    ax.grid(True, linewidth=0.5, alpha=0.3)
+
+
 def plot_skymap(
     skymap: SkyMap | str | Path,
     ax: Axes | None = None,
@@ -104,20 +140,10 @@ def plot_skymap(
     if not isinstance(skymap, SkyMap):
         skymap = SkyMap.from_fits(skymap)
 
-    if ax is None:
-        fig = plt.figure(figsize=(10, 6))
-        ax = fig.add_subplot(projection="mollweide")
-    elif ax.name != "mollweide":
-        raise ValueError(
-            f"ax must use the 'mollweide' projection, not {ax.name!r}"
-        )
+    ax = _mollweide_axis(ax)
 
     # evaluate the sky map on a regular grid in the plot's coordinates
-    nx, ny = resolution
-    x_edges = np.linspace(-np.pi, np.pi, nx + 1)
-    y_edges = np.linspace(-np.pi / 2, np.pi / 2, ny + 1)
-    x = (x_edges[:-1] + x_edges[1:]) / 2
-    y = (y_edges[:-1] + y_edges[1:]) / 2
+    x_edges, y_edges, x, y = _mollweide_grid(resolution)
     xx, yy = np.meshgrid(x, y)
     idx = skymap.pixel_index(_x_to_ra(xx, center_ra, flip_ra), yy)
 
@@ -163,12 +189,5 @@ def plot_skymap(
             zorder=5,
         )
 
-    # label longitude ticks with right ascension in hours
-    ticks = np.radians(np.arange(-150, 180, 30))
-    ax.set_xticks(ticks)
-    hours = np.round(np.degrees(_x_to_ra(ticks, center_ra, flip_ra)) / 15)
-    ax.set_xticklabels([f"{h % 24:.0f}h" for h in hours])
-    ax.set_xlabel("Right ascension")
-    ax.set_ylabel("Declination")
-    ax.grid(True, linewidth=0.5, alpha=0.3)
+    _format_ra_axis(ax, center_ra, flip_ra)
     return ax

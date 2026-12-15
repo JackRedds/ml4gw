@@ -203,3 +203,85 @@ def bilby_spins_to_lalsim(
     s2z = s2hatz * a_2
 
     return incl, s1x, s1y, s1z, s2x, s2y, s2z
+
+
+def precessing_to_lalsimulation_parameters(
+    parameters: dict[str, BatchTensor], f_ref: float = 40.0
+) -> dict[str, BatchTensor]:
+    """
+    Add the component masses and lalsimulation spin parameters
+    needed by precessing waveform approximants to a dictionary
+    of bilby-convention parameters.
+
+    Args:
+        parameters:
+            Dictionary with keys ``chirp_mass``, ``mass_ratio``,
+            ``inclination`` (bilby's ``theta_jn``), ``phi_jl``,
+            ``tilt_1``, ``tilt_2``, ``phi_12``, ``a_1`` and ``a_2``.
+            It is updated in place with ``mass_1``, ``mass_2`` and
+            ``s1x`` through ``s2z``, and its ``inclination`` is
+            replaced by the lalsimulation inclination
+        f_ref:
+            Reference frequency in Hz at which the spins are defined
+
+    Returns:
+        The updated ``parameters``
+    """
+    mass_1, mass_2 = chirp_mass_and_mass_ratio_to_components(
+        parameters["chirp_mass"], parameters["mass_ratio"]
+    )
+    parameters["mass_1"] = mass_1
+    parameters["mass_2"] = mass_2
+
+    incl, s1x, s1y, s1z, s2x, s2y, s2z = bilby_spins_to_lalsim(
+        parameters["inclination"],
+        parameters["phi_jl"],
+        parameters["tilt_1"],
+        parameters["tilt_2"],
+        parameters["phi_12"],
+        parameters["a_1"],
+        parameters["a_2"],
+        mass_1,
+        mass_2,
+        f_ref,
+        torch.zeros_like(mass_1),
+    )
+    parameters["s1x"] = s1x
+    parameters["s1y"] = s1y
+    parameters["s1z"] = s1z
+    parameters["s2x"] = s2x
+    parameters["s2y"] = s2y
+    parameters["s2z"] = s2z
+    parameters["inclination"] = incl
+    return parameters
+
+
+def aligned_to_lalsimulation_parameters(
+    parameters: dict[str, BatchTensor],
+) -> dict[str, BatchTensor]:
+    """
+    Add the component masses and lalsimulation spin parameters
+    needed by aligned-spin waveform approximants to a dictionary
+    of parameters.
+
+    Args:
+        parameters:
+            Dictionary with keys ``chirp_mass``, ``mass_ratio``,
+            ``chi1`` and ``chi2``. It is updated in place with
+            ``mass_1``, ``mass_2`` and ``s1x`` through ``s2z``
+
+    Returns:
+        The updated ``parameters``
+    """
+    mass_1, mass_2 = chirp_mass_and_mass_ratio_to_components(
+        parameters["chirp_mass"], parameters["mass_ratio"]
+    )
+    parameters["mass_1"] = mass_1
+    parameters["mass_2"] = mass_2
+
+    # separate tensors, in case any are later modified in place
+    for key in ("s1x", "s1y", "s2x", "s2y"):
+        parameters[key] = torch.zeros_like(mass_1)
+    parameters["s1z"] = parameters["chi1"]
+    parameters["s2z"] = parameters["chi2"]
+    return parameters

@@ -1,3 +1,5 @@
+import inspect
+
 import torch
 from torch import Tensor
 
@@ -28,15 +30,70 @@ class MultiWaveform(torch.nn.Module):
         self.duration = duration
         self.norm = norm
 
+        # names of the parameters the generator accepts, or `None`
+        # if it takes arbitrary keyword arguments
+        signature = inspect.signature(generator.forward).parameters
+        if any(p.kind is p.VAR_KEYWORD for p in signature.values()):
+            self.generator_params = None
+        else:
+            self.generator_params = set(signature)
+
     def compute_hrss(self, plus: Tensor, cross: Tensor):
+        # square in float64: strains of ~1e-21 square to ~1e-42,
+        # which underflows float32's normal range (~1e-38)
         dt = 1.0 / self.sample_rate
+        plus, cross = plus.double(), cross.double()
         return torch.sqrt(dt * torch.sum(plus**2 + cross**2, dim=-1))
 
-    def forward(self, **parameters):
-        hrss_tot = parameters.pop("hrss_tot")
+    def forward(self, hrss_tot: Tensor, **parameters: Tensor):
+        """
+        Generate and sum the components of each waveform.
+
+        Args:
+            hrss_tot:
+                Target hrss of each summed waveform, of shape
+                `(batch,)` or `(batch, n_components)`, in which case
+                its first column is used. Only used if `norm` is True
+            **parameters:
+                Parameters of the generator. Per-component parameters
+                have shape `(batch, n_components)`, while those of
+                shape `(batch,)` are shared by all of a waveform's
+                components. Keys the generator does not accept
+                (e.g. a component mask) are ignored. Components
+                padded with nan are dropped from the sum.
+
+        Returns:
+            Tensors of cross and plus polarizations, each of
+            shape `(batch, time)`
+        """
+        if self.generator_params is not None:
+            parameters = {
+                k: v
+                for k, v in parameters.items()
+                if k in self.generator_params
+            }
+
+        sizes = [v.shape[-1] for v in parameters.values() if v.ndim == 2]
+        if hrss_tot.ndim == 2:
+            sizes.append(hrss_tot.shape[-1])
+            hrss_tot = hrss_tot[:, 0]
+        if not sizes:
+            raise ValueError(
+                "At least one parameter must have shape (batch, n_components)"
+            )
         N = hrss_tot.shape[0]
-        n_components = hrss_tot.shape[-1]
-        hrss_tot = hrss_tot[:, 0]
+        n_components = max(sizes)
+
+        # parameters sampled once per waveform are shared by all of
+        # its components. Generators `view` their inputs, so they
+        # must be contiguous
+        parameters = {
+            k: (
+                v[:, None].expand(-1, n_components) if v.ndim == 1 else v
+            ).contiguous()
+            for k, v in parameters.items()
+        }
+
         cross, plus = self.generator(**parameters)
         # take the sample count from the generator's output, since
         # generators may round duration * sample_rate differently
@@ -49,6 +106,7 @@ class MultiWaveform(torch.nn.Module):
         if self.norm:
             current_hrss = self.compute_hrss(plus, cross).clamp_min(1e-30)
             scale = (hrss_tot.view(-1) / current_hrss).view(-1, 1)
+            scale = scale.to(plus.dtype)
             cross = cross * scale
             plus = plus * scale
 

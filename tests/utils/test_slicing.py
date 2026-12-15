@@ -358,3 +358,15 @@ def test_sample_kernels_3D(kernel_size, num_channels, max_center_offset, N):
                 stop = start + kernel_size
 
             assert (channel == np.arange(start, stop)).all()
+
+
+def test_center_on_peak():
+    size = 101
+    X = torch.randn(8, 3, size)
+    peaks = torch.randint(size, (8,))
+    X[torch.arange(8), 1, peaks] = 100.0
+    centered = slicing.center_on_peak(X, channel=1)
+    assert (centered[:, 1].argmax(-1) == size // 2).all()
+    for i in range(8):
+        expected = torch.roll(X[i], int(size // 2 - peaks[i]), dims=-1)
+        torch.testing.assert_close(centered[i], expected)
