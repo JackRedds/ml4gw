@@ -8,6 +8,7 @@ from .decimator import Decimator
 from .iirfilter import IIRFilter
 from .integrator import LeakyIntegrator, TophatIntegrator
 from .pearson import ShiftedPearsonCorrelation
+from .qtam import QTAMScan, SingleQTAM
 from .qtransform import QScan, SingleQTransform
 from .scaler import ChannelWiseScaler
 from .snr_rescaler import SnrRescaler

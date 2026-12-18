@@ -368,3 +368,31 @@ def sample_kernels(
     if return_idx:
         return slice_kernels(X, idx, kernel_size), idx
     return slice_kernels(X, idx, kernel_size)
+
+
+def center_on_peak(
+    X: Float[Tensor, "batch channel time"], channel: int = 0
+) -> Float[Tensor, "batch channel time"]:
+    """
+    Circularly shift each batch element of ``X`` in time so that
+    the peak absolute value of its ``channel``-th channel lands on
+    the center sample, ``X.shape[-1] // 2``. All channels of a batch
+    element are shifted by the same amount, so that e.g. the plus
+    and cross polarizations of a waveform stay aligned.
+
+    Args:
+        X:
+            Tensor of timeseries to center
+        channel:
+            Channel whose peak is used to align each batch element
+
+    Returns:
+        The circularly shifted timeseries
+    """
+    size = X.shape[-1]
+    peak = X[:, channel].abs().argmax(dim=-1)
+    shift = size // 2 - peak
+    # equivalent to torch.roll of each batch element by its shift
+    idx = torch.arange(size, device=X.device)
+    idx = (idx[None] - shift[:, None]) % size
+    return X.gather(-1, idx[:, None].expand_as(X))

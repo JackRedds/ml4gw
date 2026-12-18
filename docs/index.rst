@@ -27,6 +27,7 @@ usage examples and tutorial below for help on getting started.
    usage
    tutorials/ml4gw_tutorial
    tutorials/ml4gw_lfi_tutorial
+   tutorials/ml4gw_bursts_and_plotting
 
 API:
 ----

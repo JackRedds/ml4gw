@@ -5,7 +5,12 @@ from lalsimulation import SimInspiralTransformPrecessingNewInitialConditions
 from torch.distributions import Uniform
 
 from ml4gw.constants import MSUN
-from ml4gw.waveforms.conversion import bilby_spins_to_lalsim
+from ml4gw.waveforms.conversion import (
+    aligned_to_lalsimulation_parameters,
+    bilby_spins_to_lalsim,
+    chirp_mass_and_mass_ratio_to_components,
+    precessing_to_lalsimulation_parameters,
+)
 
 
 def test_bilby_to_lalsim_spins():
@@ -80,3 +85,55 @@ def test_bilby_to_lalsim_spins():
             f_ref,
             phi_ref,
         )
+
+
+def test_precessing_to_lalsimulation_parameters():
+    N = 50
+    params = {
+        "chirp_mass": Uniform(10, 50).sample((N,)),
+        "mass_ratio": Uniform(0.2, 1).sample((N,)),
+        "inclination": Uniform(0, torch.pi).sample((N,)),
+        "phi_jl": Uniform(0, 2 * torch.pi).sample((N,)),
+        "tilt_1": Uniform(0, torch.pi).sample((N,)),
+        "tilt_2": Uniform(0, torch.pi).sample((N,)),
+        "phi_12": Uniform(0, 2 * torch.pi).sample((N,)),
+        "a_1": Uniform(0, 0.99).sample((N,)),
+        "a_2": Uniform(0, 0.99).sample((N,)),
+    }
+    expected_masses = chirp_mass_and_mass_ratio_to_components(
+        params["chirp_mass"], params["mass_ratio"]
+    )
+    expected = bilby_spins_to_lalsim(
+        params["inclination"],
+        params["phi_jl"],
+        params["tilt_1"],
+        params["tilt_2"],
+        params["phi_12"],
+        params["a_1"],
+        params["a_2"],
+        *expected_masses,
+        20.0,
+        torch.zeros(N),
+    )
+    out = precessing_to_lalsimulation_parameters(dict(params), f_ref=20.0)
+    keys = ["inclination", "s1x", "s1y", "s1z", "s2x", "s2y", "s2z"]
+    for key, value in zip(keys, expected, strict=True):
+        torch.testing.assert_close(out[key], value)
+    torch.testing.assert_close(out["mass_1"], expected_masses[0])
+    torch.testing.assert_close(out["mass_2"], expected_masses[1])
+
+
+def test_aligned_to_lalsimulation_parameters():
+    N = 10
+    params = {
+        "chirp_mass": Uniform(10, 50).sample((N,)),
+        "mass_ratio": Uniform(0.2, 1).sample((N,)),
+        "chi1": Uniform(-1, 1).sample((N,)),
+        "chi2": Uniform(-1, 1).sample((N,)),
+    }
+    out = aligned_to_lalsimulation_parameters(dict(params))
+    for key in ["s1x", "s1y", "s2x", "s2y"]:
+        assert (out[key] == 0).all()
+    torch.testing.assert_close(out["s1z"], params["chi1"])
+    torch.testing.assert_close(out["s2z"], params["chi2"])
+    assert (out["mass_1"] >= out["mass_2"]).all()

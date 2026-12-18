@@ -26,8 +26,9 @@ class MorletGabor(torch.nn.Module):
     normalisation (`irfft(...) * sample_rate`), so that in the time
     domain `h_plus ~ A exp(-(t-t0)^2 / tau^2) cos(2 pi f0 (t-t0) + phi0)`.
 
-    Unlike HyperWave, where `t0` is measured from the start of the
-    segment, `t0` here is the offset from the center of the time window.
+    Here `t0` is passed to `forward` as `shifts`. Unlike HyperWave,
+    where `t0` is measured from the start of the segment, it is the
+    offset from the center of the time window.
 
     Args:
         sample_rate: Sample rate of waveform
@@ -106,23 +107,29 @@ class MorletGabor(torch.nn.Module):
 
         Args:
             quality:
-                Quality factor of the wavelet; sets
-                `tau = quality / (2 pi frequency)`
+                Quality factor of the wavelet; sets the envelope
+                width `tau = quality / (2 pi frequency)`
             frequency:
                 Central frequency of the wavelet in Hz
             amplitude:
-                Strain amplitude of the wavelet
+                Peak strain amplitude `A` of the plus polarization
             phase:
-                Phase of the wavelet
-            t0:
-                Central time of the wavelet in seconds,
-                relative to the center of the buffer
+                Phase `phi0` of the wavelet at its center, in rad
+            shifts:
+                Central time `t0` of the wavelet in seconds,
+                measured from the center of the time window.
+                Positive values move the wavelet later in time.
             ellipticity:
-                Ellipticity of the signal in [-1, 1]. Sets
-                `h_cross = ellipticity * 1j * h_plus`
-                in the frequency domain.
+                Ellipticity `epsilon` of the signal in [-1, 1].
+                Sets `h_cross = epsilon * 1j * h_plus` in the
+                frequency domain, i.e. a cross polarization 90
+                degrees out of phase with the plus polarization.
+                `0` is linearly polarized, `+/-1` circularly
+                polarized.
         Returns:
-            Tensors of cross and plus polarizations
+            Tensors of cross and plus polarizations, each of
+            shape `(batch, int(round(sample_rate * duration)))`
+            and with the dtype of `frequency`
         """
         dtype = frequency.dtype
         cross, plus = self.frequency_domain(
@@ -131,3 +138,33 @@ class MorletGabor(torch.nn.Module):
         cross = torch.fft.irfft(cross, n=self.N) * self.sample_rate
         plus = torch.fft.irfft(plus, n=self.N) * self.sample_rate
         return cross.to(dtype), plus.to(dtype)
+
+
+def morlet_gabor_hrss(
+    amplitude: BatchTensor,
+    quality: BatchTensor,
+    frequency: BatchTensor,
+    phase: BatchTensor,
+    ellipticity: BatchTensor,
+) -> BatchTensor:
+    """
+    Analytic hrss of a `MorletGabor` wavelet, from Parseval's
+    theorem applied to its frequency-domain form:
+
+        hrss^2 = (1 + ellipticity^2) amplitude^2 tau sqrt(pi / 2) / 2
+                 * (1 + exp(-quality^2 / 2) cos(2 phase))
+
+    with `tau = quality / (2 pi frequency)`. This neglects truncation
+    of the wavelet by the finite time window. Unlike sine-Gaussians,
+    the wavelet's amplitude is not its hrss, so wavelets with equal
+    amplitude can carry very different energy. Inputs broadcast
+    against each other. Wavelets with zero quality and frequency,
+    e.g. padding, give an hrss of zero rather than nan
+    """
+    tau = quality / (2 * torch.pi * frequency)
+    interference = 1 + torch.exp(-(quality**2) / 2) * torch.cos(2 * phase)
+    hrss_sq = (
+        (1 + ellipticity**2) * tau * (torch.pi / 2) ** 0.5 / 2 * interference
+    )
+    hrss = amplitude * hrss_sq.sqrt()
+    return torch.nan_to_num(hrss, nan=0.0)

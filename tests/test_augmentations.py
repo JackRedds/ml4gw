@@ -3,7 +3,12 @@ from unittest.mock import patch
 import pytest
 import torch
 
-from ml4gw.augmentations import SignalInverter, SignalReverser
+from ml4gw.augmentations import (
+    SignalInverter,
+    SignalReverser,
+    TimeAndPhaseShifter,
+    TimeTranslator,
+)
 
 
 @pytest.fixture(params=[0.0, 0.25, 0.5, 1])
@@ -111,3 +116,42 @@ def test_signal_reverser(flip_prob, rvs, true_idx):
     X = X.cpu().numpy()
     x = x.cpu().numpy()
     validate_augmenters(X, true_idx, x[::-1], x, flip_prob)
+
+
+def test_time_translator():
+    sample_rate, jitter, size = 128, 0.25, 256
+    pad = int(jitter * sample_rate)
+    # one impulse per batch element, identical in both channels
+    X = torch.zeros(64, 2, size)
+    X[:, :, size // 2] = torch.arange(1, 65)[:, None]
+    shifted = TimeTranslator(jitter, sample_rate)(X)
+    assert shifted.shape == X.shape
+
+    # channels stay aligned and no amplitude is lost
+    torch.testing.assert_close(shifted[:, 0], shifted[:, 1])
+    torch.testing.assert_close(shifted.sum(-1), X.sum(-1))
+    offsets = shifted[:, 0].argmax(-1) - size // 2
+    assert (offsets.abs() <= pad).all()
+    assert len(offsets.unique()) > 1
+
+    # samples shifted in from outside the window are zero
+    X = torch.ones(64, 2, size)
+    shifted = TimeTranslator(jitter, sample_rate)(X)
+    assert (shifted.sum(-1) >= size - pad).all()
+    assert (shifted.sum(-1) < size).any()
+
+
+def test_time_and_phase_shifter():
+    frequency = torch.linspace(0, 100, 51)
+    X = torch.randn(16, 2, 51, dtype=torch.complex64)
+    shifted = TimeAndPhaseShifter(time_jitter=0.5)(X, frequency)
+    assert shifted.shape == X.shape
+
+    # a pure phase rotation preserves magnitudes
+    torch.testing.assert_close(shifted.abs(), X.abs())
+    # and is the same for every polarization
+    ratio = shifted / X
+    torch.testing.assert_close(ratio[:, 0], ratio[:, 1])
+
+    with pytest.raises(RuntimeError):
+        TimeAndPhaseShifter()(X, frequency[:-1])

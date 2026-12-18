@@ -26,7 +26,11 @@ class WhiteNoiseBurst(nn.Module):
     """
 
     def __init__(
-        self, sample_rate: float, duration: float, polarized: bool = False
+        self,
+        sample_rate: float,
+        duration: float,
+        polarized: bool = False,
+        seed: int | None = None,
     ):
         """
         Args:
@@ -38,11 +42,19 @@ class WhiteNoiseBurst(nn.Module):
                 so hₓ is h₊ phase-shifted by 90° and scaled by b/a: circular
                 polarization at eccentricity 0 and linear (hₓ = 0) at 1, the
                 same convention as SineGaussian.
+            seed:
+                Optional seed for the noise. If given, successive calls
+                draw from a dedicated ``torch.Generator`` seeded with it,
+                so the sequence of bursts is reproducible; call
+                ``manual_seed`` to restart the sequence. If ``None``
+                (default), torch's global random state is used.
         """
         super().__init__()
         self.sample_rate = sample_rate
         self.duration = duration
         self.polarized = polarized
+        self.seed = seed
+        self._generator = None
 
         num = int(duration * sample_rate)
         self.length = num
@@ -51,6 +63,25 @@ class WhiteNoiseBurst(nn.Module):
 
         self.register_buffer("times", times)
 
+    def manual_seed(self, seed: int | None = None):
+        """
+        Restart the noise sequence from ``seed``, or from the
+        seed passed at construction if ``seed`` is ``None``.
+        """
+        if seed is not None:
+            self.seed = seed
+        self._generator = None
+
+    def _get_generator(self, device: torch.device):
+        if self.seed is None:
+            return None
+        # generators are tied to a device, so the sequence restarts
+        # from the seed if the inputs move to a different device
+        if self._generator is None or self._generator.device != device:
+            self._generator = torch.Generator(device=device)
+            self._generator.manual_seed(self.seed)
+        return self._generator
+
     def forward(
         self,
         frequency: BatchTensor,
@@ -58,7 +89,8 @@ class WhiteNoiseBurst(nn.Module):
         eccentricity: BatchTensor,
         phase: BatchTensor,
         int_hdot_squared: BatchTensor,
-        duration: BatchTensor
+        duration: BatchTensor,
+        generator: torch.Generator | None = None,
     ):
         """
         Generate a band- and time-limited white noise burst.
@@ -70,10 +102,16 @@ class WhiteNoiseBurst(nn.Module):
             phase: (batch,) Overall phase offset (radians).
             int_hdot_squared: (batch,) Desired ∫(ḣ₊² + ḣₓ²) dt.
             duration: (batch,) Burst duration τ (s); requires τ²/4 > 1/(π² bandwidth²).
+            generator: Optional ``torch.Generator`` to draw the noise from,
+                on the same device as the inputs. Overrides ``seed``.
 
         Returns:
-            A tuple (h_cross, h_plus), each of shape (batch, length).
+            A tuple (h_cross, h_plus), each of shape (batch, length)
+            and with the dtype of `frequency`.
         """
+        # compute in float64 for an accurate FFT and normalization,
+        # then cast back to the dtype of the inputs at the end
+        out_dtype = frequency.dtype
         dtype = torch.float64
         device = frequency.device
 
@@ -105,21 +143,26 @@ class WhiteNoiseBurst(nn.Module):
 
         sigma_t = sigma_t_sq.sqrt()
 
+        if generator is None:
+            generator = self._get_generator(frequency.device)
+
         hplus = torch.randn(
-            batch, 
-            length, 
-            device=device, 
-            dtype=dtype
+            batch,
+            length,
+            generator=generator,
+            device=device,
+            dtype=dtype,
         )
         
         if self.polarized:
             hcross = hplus.clone()
         else:
             hcross = torch.randn(
-                batch, 
-                length, 
-                device=device, 
-                dtype=dtype
+                batch,
+                length,
+                generator=generator,
+                device=device,
+                dtype=dtype,
             )
 
         t_row = self.times.to(
@@ -284,4 +327,4 @@ class WhiteNoiseBurst(nn.Module):
         hplus_time = hplus_time * tw
         hcross_time = hcross_time * tw
 
-        return hcross_time, hplus_time
+        return hcross_time.to(out_dtype), hplus_time.to(out_dtype)
