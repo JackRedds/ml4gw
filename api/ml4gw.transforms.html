@@ -53,6 +53,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../usage.html">Example Usage</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_tutorial.html">Tutorial on the basics of <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_lfi_tutorial.html">Tutorial on distribution approximation and posterior estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_bursts_and_plotting.html">Burst waveforms, injection, and visualization with <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul class="current">
@@ -72,6 +73,7 @@
 <li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.iirfilter.html">ml4gw.transforms.iirfilter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.integrator.html">ml4gw.transforms.integrator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.pearson.html">ml4gw.transforms.pearson</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.qtam.html">ml4gw.transforms.qtam</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.qtransform.html">ml4gw.transforms.qtransform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.scaler.html">ml4gw.transforms.scaler</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.snr_rescaler.html">ml4gw.transforms.snr_rescaler</a></li>
@@ -135,31 +137,34 @@ and compute Q-transforms.</p>
 <tr class="row-even"><td><p><a class="reference internal" href="ml4gw.transforms.pearson.html#module-ml4gw.transforms.pearson" title="ml4gw.transforms.pearson"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pearson</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="ml4gw.transforms.qtransform.html#module-ml4gw.transforms.qtransform" title="ml4gw.transforms.qtransform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qtransform</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="ml4gw.transforms.qtam.html#module-ml4gw.transforms.qtam" title="ml4gw.transforms.qtam"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qtam</span></code></a></p></td>
+<td><p>Invertible Q-transform based on the Q-Transform Amplitude Modulation (QTAM) of L.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ml4gw.transforms.qtransform.html#module-ml4gw.transforms.qtransform" title="ml4gw.transforms.qtransform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qtransform</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="ml4gw.transforms.scaler.html#module-ml4gw.transforms.scaler" title="ml4gw.transforms.scaler"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scaler</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="ml4gw.transforms.scaler.html#module-ml4gw.transforms.scaler" title="ml4gw.transforms.scaler"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scaler</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="ml4gw.transforms.snr_rescaler.html#module-ml4gw.transforms.snr_rescaler" title="ml4gw.transforms.snr_rescaler"><code class="xref py py-obj docutils literal notranslate"><span class="pre">snr_rescaler</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="ml4gw.transforms.snr_rescaler.html#module-ml4gw.transforms.snr_rescaler" title="ml4gw.transforms.snr_rescaler"><code class="xref py py-obj docutils literal notranslate"><span class="pre">snr_rescaler</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="ml4gw.transforms.spectral.html#module-ml4gw.transforms.spectral" title="ml4gw.transforms.spectral"><code class="xref py py-obj docutils literal notranslate"><span class="pre">spectral</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="ml4gw.transforms.spectral.html#module-ml4gw.transforms.spectral" title="ml4gw.transforms.spectral"><code class="xref py py-obj docutils literal notranslate"><span class="pre">spectral</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="ml4gw.transforms.spectrogram.html#module-ml4gw.transforms.spectrogram" title="ml4gw.transforms.spectrogram"><code class="xref py py-obj docutils literal notranslate"><span class="pre">spectrogram</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="ml4gw.transforms.spectrogram.html#module-ml4gw.transforms.spectrogram" title="ml4gw.transforms.spectrogram"><code class="xref py py-obj docutils literal notranslate"><span class="pre">spectrogram</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="ml4gw.transforms.spline_interpolation.html#module-ml4gw.transforms.spline_interpolation" title="ml4gw.transforms.spline_interpolation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">spline_interpolation</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="ml4gw.transforms.spline_interpolation.html#module-ml4gw.transforms.spline_interpolation" title="ml4gw.transforms.spline_interpolation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">spline_interpolation</span></code></a></p></td>
 <td><p>Adaptation of code from <a class="reference external" href="https://github.com/dottormale/Qtransform_torch/">https://github.com/dottormale/Qtransform_torch/</a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="ml4gw.transforms.transform.html#module-ml4gw.transforms.transform" title="ml4gw.transforms.transform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transform</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="ml4gw.transforms.transform.html#module-ml4gw.transforms.transform" title="ml4gw.transforms.transform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transform</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="ml4gw.transforms.waveforms.html#module-ml4gw.transforms.waveforms" title="ml4gw.transforms.waveforms"><code class="xref py py-obj docutils literal notranslate"><span class="pre">waveforms</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="ml4gw.transforms.waveforms.html#module-ml4gw.transforms.waveforms" title="ml4gw.transforms.waveforms"><code class="xref py py-obj docutils literal notranslate"><span class="pre">waveforms</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="ml4gw.transforms.whitening.html#module-ml4gw.transforms.whitening" title="ml4gw.transforms.whitening"><code class="xref py py-obj docutils literal notranslate"><span class="pre">whitening</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="ml4gw.transforms.whitening.html#module-ml4gw.transforms.whitening" title="ml4gw.transforms.whitening"><code class="xref py py-obj docutils literal notranslate"><span class="pre">whitening</span></code></a></p></td>
 <td><p></p></td>
 </tr>
 </tbody>

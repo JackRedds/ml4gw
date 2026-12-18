@@ -10,8 +10,10 @@ ml4gw.waveforms.conversion
    
       XLALSimInspiralLN
       XLALSimInspiralL_2PN
+      aligned_to_lalsimulation_parameters
       bilby_spins_to_lalsim
       chirp_mass_and_mass_ratio_to_components
+      precessing_to_lalsimulation_parameters
       rotate_y
       rotate_z
    

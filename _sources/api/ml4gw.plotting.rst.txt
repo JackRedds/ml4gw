@@ -10,4 +10,8 @@ ml4gw.plotting
    :toctree:
    :recursive:
 
+   antenna
    skymap
+   spectral
+   timefrequency
+   waveforms

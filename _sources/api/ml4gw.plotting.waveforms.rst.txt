@@ -1,0 +1,13 @@
+ml4gw.plotting.waveforms
+========================
+
+.. automodule:: ml4gw.plotting.waveforms
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      plot_polarizations
+      plot_timeseries
+   

@@ -8,6 +8,7 @@ ml4gw.utils.slicing
 
    .. autosummary::
    
+      center_on_peak
       sample_kernels
       slice_kernels
       unfold_windows

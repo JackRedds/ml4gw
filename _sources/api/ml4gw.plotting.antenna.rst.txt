@@ -1,0 +1,12 @@
+ml4gw.plotting.antenna
+======================
+
+.. automodule:: ml4gw.plotting.antenna
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      plot_antenna_pattern
+   

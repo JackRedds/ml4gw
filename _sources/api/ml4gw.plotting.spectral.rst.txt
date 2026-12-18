@@ -1,0 +1,13 @@
+ml4gw.plotting.spectral
+=======================
+
+.. automodule:: ml4gw.plotting.spectral
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      plot_asd
+      plot_psd
+   

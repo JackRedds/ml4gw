@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="python" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Burst waveforms, injection, and visualization with ml4gw &mdash; ml4gw  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=d048f138"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+        <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ml4gw" href="../api/ml4gw.html" />
+    <link rel="prev" title="Tutorial on distribution approximation and posterior estimation" href="ml4gw_lfi_tutorial.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ml4gw
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Example Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ml4gw_tutorial.html">Tutorial on the basics of <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="ml4gw_lfi_tutorial.html">Tutorial on distribution approximation and posterior estimation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Burst waveforms, injection, and visualization with <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#burst-waveforms">Burst waveforms</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#combining-bursts">Combining bursts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#the-detector-network">The detector network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#noise-and-power-spectral-densities">Noise and power spectral densities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#injection">Injection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#time-frequency-analysis">Time-frequency analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#q-transforms">Q-transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#invertible-q-transforms-with-qtam">Invertible Q-transforms with QTAM</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#summary">Summary</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/ml4gw.html">ml4gw</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/ml4gw.utils.html">ml4gw.utils</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ml4gw</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Burst waveforms, injection, and visualization with <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/tutorials/ml4gw_bursts_and_plotting.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="burst-waveforms-injection-and-visualization-with-ml4gw">
+<h1>Burst waveforms, injection, and visualization with <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code><a class="headerlink" href="#burst-waveforms-injection-and-visualization-with-ml4gw" title="Link to this heading"></a></h1>
+<p>This tutorial walks through some of the newer features of
+<a class="reference external" href="https://github.com/ML4GW/ml4gw"><code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a>, following a single unmodeled
+burst signal from generation to detection:</p>
+<ol class="arabic simple">
+<li><p><strong>Burst waveforms</strong>: the generators in <code class="docutils literal notranslate"><span class="pre">ml4gw.waveforms.adhoc</span></code></p></li>
+<li><p><strong>The detector network</strong>: antenna patterns, and how they relate to sky localizations</p></li>
+<li><p><strong>Noise</strong>: estimating power spectral densities</p></li>
+<li><p><strong>Injection</strong>: projecting a waveform onto each interferometer, adding it to noise, and whitening with <code class="docutils literal notranslate"><span class="pre">ml4gw.data.Injector</span></code></p></li>
+<li><p><strong>Time-frequency analysis</strong>: Q-transforms, and the invertible QTAM transform</p></li>
+</ol>
+<p>Along the way we’ll use the plotting utilities in <code class="docutils literal notranslate"><span class="pre">ml4gw.plotting</span></code>. Each one draws onto a
+matplotlib axis you pass in (or creates one), and returns the axis, so you can combine
+and style them however you like.</p>
+<p>Everything here runs on CPU in well under a minute, and needs no data downloads:
+we’ll simulate detector noise instead of using real data.</p>
+<p><strong>Requirements:</strong> the plotting utilities need matplotlib, which is installed by the
+<code class="docutils literal notranslate"><span class="pre">plotting</span></code> extra:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;ml4gw[plotting]&quot;</span>
+</pre></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># !pip install &quot;ml4gw[plotting]&quot;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">20261215</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;font.size&quot;</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">&quot;figure.dpi&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">})</span>
+
+<span class="n">sample_rate</span> <span class="o">=</span> <span class="mi">2048</span>  <span class="c1"># Hz</span>
+<span class="n">ifos</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;H1&quot;</span><span class="p">,</span> <span class="s2">&quot;L1&quot;</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="burst-waveforms">
+<h2>Burst waveforms<a class="headerlink" href="#burst-waveforms" title="Link to this heading"></a></h2>
+<p>Unlike compact binary coalescences, many potential gravitational-wave bursts, from
+core-collapse supernovae or cosmic strings, for example, don’t have accurate waveform
+models. Searches for them are instead tested on simple, <em>ad hoc</em> waveforms that cover a
+range of durations, bandwidths, and polarization content. <code class="docutils literal notranslate"><span class="pre">ml4gw.waveforms.adhoc</span></code> implements
+the standard set of these, following the conventions of LALSimulation’s burst waveforms:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Generator</p></th>
+<th class="head"><p>Morphology</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SineGaussian</span></code></p></td>
+<td><p>Sinusoid with a Gaussian envelope, set by its central frequency and quality factor <span class="math notranslate nohighlight">\(Q\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Gaussian</span></code></p></td>
+<td><p>Gaussian pulse with no oscillation, linearly polarized</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WhiteNoiseBurst</span></code></p></td>
+<td><p>Band-limited white noise with a Gaussian envelope in time and frequency</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MorletGabor</span></code></p></td>
+<td><p>Morlet-Gabor wavelet</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ringdown</span></code></p></td>
+<td><p>Exponentially damped sinusoid, like the ringdown of a perturbed black hole</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CosmicString</span></code></p></td>
+<td><p>Cusp of a cosmic string, with a power-law spectrum</p></td>
+</tr>
+</tbody>
+</table>
+<p>Each generator is a <code class="docutils literal notranslate"><span class="pre">torch.nn.Module</span></code> built with a sample rate and the duration of
+the window it fills. Calling it with a batch of parameters returns the cross and plus
+polarizations, each with shape <code class="docutils literal notranslate"><span class="pre">(batch,</span> <span class="pre">duration</span> <span class="pre">*</span> <span class="pre">sample_rate)</span></code>. Most of the bursts are centered on
+the middle of the window, while a <code class="docutils literal notranslate"><span class="pre">Ringdown</span></code> starts at the beginning of its window.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ml4gw.waveforms.adhoc</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CosmicString</span><span class="p">,</span>
+    <span class="n">Gaussian</span><span class="p">,</span>
+    <span class="n">MorletGabor</span><span class="p">,</span>
+    <span class="n">Ringdown</span><span class="p">,</span>
+    <span class="n">SineGaussian</span><span class="p">,</span>
+    <span class="n">WhiteNoiseBurst</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">batch</span><span class="p">(</span><span class="o">**</span><span class="n">params</span><span class="p">):</span>
+    <span class="c1"># each parameter needs to be a tensor with one value per waveform</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="n">v</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">params</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+
+<span class="n">duration</span> <span class="o">=</span> <span class="mi">1</span>  <span class="c1"># length of the window each waveform fills, in seconds</span>
+<span class="n">waveforms</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;SineGaussian&quot;</span><span class="p">:</span> <span class="p">(</span>
+        <span class="n">SineGaussian</span><span class="p">(</span><span class="n">sample_rate</span><span class="p">,</span> <span class="n">duration</span><span class="p">),</span>
+        <span class="n">batch</span><span class="p">(</span><span class="n">quality</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">frequency</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">hrss</span><span class="o">=</span><span class="mf">1e-22</span><span class="p">,</span> <span class="n">phase</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">eccentricity</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">shifts</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+    <span class="p">),</span>
+    <span class="s2">&quot;Gaussian&quot;</span><span class="p">:</span> <span class="p">(</span>
+        <span class="n">Gaussian</span><span class="p">(</span><span class="n">sample_rate</span><span class="p">,</span> <span class="n">duration</span><span class="p">),</span>
+        <span class="n">batch</span><span class="p">(</span><span class="n">hrss</span><span class="o">=</span><span class="mf">1e-22</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">0.004</span><span class="p">),</span>
+    <span class="p">),</span>
+    <span class="s2">&quot;WhiteNoiseBurst&quot;</span><span class="p">:</span> <span class="p">(</span>
+        <span class="n">WhiteNoiseBurst</span><span class="p">(</span><span class="n">sample_rate</span><span class="p">,</span> <span class="n">duration</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+        <span class="n">batch</span><span class="p">(</span><span class="n">frequency</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">bandwidth</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">eccentricity</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">phase</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">int_hdot_squared</span><span class="o">=</span><span class="mf">1e-38</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">0.02</span><span class="p">),</span>
+    <span class="p">),</span>
+    <span class="s2">&quot;MorletGabor&quot;</span><span class="p">:</span> <span class="p">(</span>
+        <span class="n">MorletGabor</span><span class="p">(</span><span class="n">sample_rate</span><span class="p">,</span> <span class="n">duration</span><span class="p">),</span>
+        <span class="n">batch</span><span class="p">(</span><span class="n">quality</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">frequency</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">amplitude</span><span class="o">=</span><span class="mf">1e-22</span><span class="p">,</span> <span class="n">phase</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">shifts</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ellipticity</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span>
+    <span class="p">),</span>
+    <span class="s2">&quot;Ringdown&quot;</span><span class="p">:</span> <span class="p">(</span>
+        <span class="n">Ringdown</span><span class="p">(</span><span class="n">sample_rate</span><span class="p">,</span> <span class="n">duration</span><span class="p">),</span>
+        <span class="n">batch</span><span class="p">(</span><span class="n">frequency</span><span class="o">=</span><span class="mi">250</span><span class="p">,</span> <span class="n">quality</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">epsilon</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">phase</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">inclination</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="mi">100</span><span class="p">),</span>
+    <span class="p">),</span>
+    <span class="s2">&quot;CosmicString&quot;</span><span class="p">:</span> <span class="p">(</span>
+        <span class="n">CosmicString</span><span class="p">(</span><span class="n">sample_rate</span><span class="p">,</span> <span class="n">duration</span><span class="p">),</span>
+        <span class="n">batch</span><span class="p">(</span><span class="n">power</span><span class="o">=-</span><span class="mi">4</span> <span class="o">/</span> <span class="mi">3</span><span class="p">,</span> <span class="n">amplitude</span><span class="o">=</span><span class="mf">1e-22</span><span class="p">,</span> <span class="n">f_high</span><span class="o">=</span><span class="mi">500</span><span class="p">),</span>
+    <span class="p">),</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">plot_polarizations</span></code> takes the polarizations by keyword, just like
+<code class="docutils literal notranslate"><span class="pre">ml4gw.gw.compute_observed_strain</span></code>, along with either the sample rate or the time of each sample.
+With the sample rate, the first sample is plotted at time <code class="docutils literal notranslate"><span class="pre">t0</span></code>, so we’ll set <code class="docutils literal notranslate"><span class="pre">t0</span> <span class="pre">=</span> <span class="pre">-duration</span> <span class="pre">/</span> <span class="pre">2</span></code> to put the
+center of each window at <span class="math notranslate nohighlight">\(t = 0\)</span>, and <code class="docutils literal notranslate"><span class="pre">t0</span> <span class="pre">=</span> <span class="pre">0</span></code> for the ringdown so that it starts at <span class="math notranslate nohighlight">\(t = 0\)</span>. All of the
+plotting functions accept PyTorch tensors directly, on any device.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ml4gw.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_polarizations</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;constrained&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">generator</span><span class="p">,</span> <span class="n">params</span><span class="p">))</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axs</span><span class="o">.</span><span class="n">flat</span><span class="p">,</span> <span class="n">waveforms</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+    <span class="n">cross</span><span class="p">,</span> <span class="n">plus</span> <span class="o">=</span> <span class="n">generator</span><span class="p">(</span><span class="o">**</span><span class="n">params</span><span class="p">)</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;Ringdown&quot;</span> <span class="k">else</span> <span class="o">-</span><span class="n">duration</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="n">plot_polarizations</span><span class="p">(</span><span class="n">sample_rate</span><span class="p">,</span> <span class="n">t0</span><span class="o">=</span><span class="n">t0</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">plus</span><span class="o">=</span><span class="n">plus</span><span class="p">,</span> <span class="n">cross</span><span class="o">=</span><span class="n">cross</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">)</span> <span class="k">if</span> <span class="n">t0</span> <span class="k">else</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/c111a6bdd1b59d4c6a5d857a9d8f6b7efe6a4d85c41cd349c48a5f17a8f0824b.png" src="../_images/c111a6bdd1b59d4c6a5d857a9d8f6b7efe6a4d85c41cd349c48a5f17a8f0824b.png" />
+</div>
+</div>
+<section id="combining-bursts">
+<h3>Combining bursts<a class="headerlink" href="#combining-bursts" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">MultiWaveform</span></code> wraps a generator to build more complex signals out of several components,
+summing them and optionally rescaling the result to a total root-sum-squared strain
+amplitude, <code class="docutils literal notranslate"><span class="pre">hrss_tot</span></code>. Each parameter is passed with one value per component per waveform,
+flattened to shape <code class="docutils literal notranslate"><span class="pre">(num_waveforms</span> <span class="pre">*</span> <span class="pre">num_components,)</span></code>, while <code class="docutils literal notranslate"><span class="pre">hrss_tot</span></code> has shape
+<code class="docutils literal notranslate"><span class="pre">(num_waveforms,</span> <span class="pre">num_components)</span></code>. Here’s a single waveform made of three sine-Gaussians,
+offset in time and frequency with the <code class="docutils literal notranslate"><span class="pre">shifts</span></code> parameter:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ml4gw.waveforms.adhoc</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiWaveform</span>
+
+<span class="n">multi</span> <span class="o">=</span> <span class="n">MultiWaveform</span><span class="p">(</span><span class="n">SineGaussian</span><span class="p">(</span><span class="n">sample_rate</span><span class="p">,</span> <span class="n">duration</span><span class="p">),</span> <span class="n">sample_rate</span><span class="p">,</span> <span class="n">duration</span><span class="p">)</span>
+<span class="n">num_components</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">cross</span><span class="p">,</span> <span class="n">plus</span> <span class="o">=</span> <span class="n">multi</span><span class="p">(</span>
+    <span class="n">quality</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">6.0</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span>
+    <span class="n">frequency</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">80.0</span><span class="p">,</span> <span class="mf">150.0</span><span class="p">,</span> <span class="mf">300.0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span>
+    <span class="n">hrss</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">num_components</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span>
+    <span class="n">phase</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">num_components</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span>
+    <span class="n">eccentricity</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span>
+    <span class="n">shifts</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="o">-</span><span class="mf">0.03</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span>
+    <span class="n">hrss_tot</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="n">num_components</span><span class="p">),</span> <span class="mf">1e-22</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">plot_polarizations</span><span class="p">(</span><span class="n">sample_rate</span><span class="p">,</span> <span class="n">t0</span><span class="o">=-</span><span class="n">duration</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">plus</span><span class="o">=</span><span class="n">plus</span><span class="p">,</span> <span class="n">cross</span><span class="o">=</span><span class="n">cross</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.06</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/8b47add0840488ae628f2759c986f7ce1da7a80e7313f0f1f261ef257fba3199.png" src="../_images/8b47add0840488ae628f2759c986f7ce1da7a80e7313f0f1f261ef257fba3199.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="the-detector-network">
+<h2>The detector network<a class="headerlink" href="#the-detector-network" title="Link to this heading"></a></h2>
+<p>An interferometer’s response to a gravitational wave depends on the direction the wave comes
+from and its polarization angle <span class="math notranslate nohighlight">\(\psi\)</span>, through its <em>antenna pattern</em> functions <span class="math notranslate nohighlight">\(F_+\)</span> and
+<span class="math notranslate nohighlight">\(F_\times\)</span>. The strain it observes is</p>
+<div class="math notranslate nohighlight">
+\[h(t) = F_+ h_+(t) + F_\times h_\times(t).\]</div>
+<p><code class="docutils literal notranslate"><span class="pre">plot_antenna_pattern</span></code> evaluates these with <code class="docutils literal notranslate"><span class="pre">ml4gw.gw.compute_antenna_responses</span></code> across the sky.
+The Earth rotates beneath the sky, so the pattern in right ascension depends on the Greenwich mean
+sidereal time, <code class="docutils literal notranslate"><span class="pre">gmst</span></code>. Each detector is marked at the point directly overhead, where its response
+is largest.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ml4gw.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_antenna_pattern</span>
+
+<span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;constrained&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">quantity</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s2">&quot;plus&quot;</span><span class="p">,</span> <span class="s2">&quot;cross&quot;</span><span class="p">,</span> <span class="s2">&quot;rms&quot;</span><span class="p">]):</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s2">&quot;mollweide&quot;</span><span class="p">)</span>
+    <span class="n">plot_antenna_pattern</span><span class="p">(</span><span class="s2">&quot;H1&quot;</span><span class="p">,</span> <span class="n">quantity</span><span class="o">=</span><span class="n">quantity</span><span class="p">,</span> <span class="n">psi</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/afc609fbf0867e7286d29e762a74c4a330de709d339327fa3cc83f105dbb719b.png" src="../_images/afc609fbf0867e7286d29e762a74c4a330de709d339327fa3cc83f105dbb719b.png" />
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(F_+\)</span> and <span class="math notranslate nohighlight">\(F_\times\)</span> depend on <span class="math notranslate nohighlight">\(\psi\)</span>, but the root-mean-square response
+<span class="math notranslate nohighlight">\(\sqrt{F_+^2 + F_\times^2}\)</span> doesn’t, so it’s the natural measure of sensitivity. Passing a list
+of interferometers plots the sensitivity of the whole network. The LIGO detectors are nearly
+aligned, so they’re both most and least sensitive in roughly the same parts of the sky, and
+adding Virgo fills in some of their gaps.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;constrained&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">network</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="n">ifos</span><span class="p">,</span> <span class="n">ifos</span> <span class="o">+</span> <span class="p">[</span><span class="s2">&quot;V1&quot;</span><span class="p">]]):</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s2">&quot;mollweide&quot;</span><span class="p">)</span>
+    <span class="n">plot_antenna_pattern</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot; + &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">network</span><span class="p">),</span> <span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/37a55a9ee949628a3ac4dee6c43781925ef2a42031bd616fbb7d8fd1c4afe32f.png" src="../_images/37a55a9ee949628a3ac4dee6c43781925ef2a42031bd616fbb7d8fd1c4afe32f.png" />
+</div>
+</div>
+<p>These maps use the same sky coordinates as <code class="docutils literal notranslate"><span class="pre">plot_skymap</span></code>, so a sky localization can be drawn on
+top of the network’s sensitivity. With only two nearly aligned detectors, localizations
+typically form long arcs. As a stand-in for the output of a parameter estimation pipeline
+like <a class="reference external" href="https://github.com/ml4gw/amplfi">AMPLFI</a>, we’ll build a toy localization that follows
+an arc, with <code class="docutils literal notranslate"><span class="pre">SkyMap.from_healpix</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ml4gw.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_skymap</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ml4gw.skymap</span><span class="w"> </span><span class="kn">import</span> <span class="n">SkyMap</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ml4gw.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">healpix</span>
+
+<span class="c1"># location of the source we&#39;ll inject below. ml4gw.gw functions take</span>
+<span class="c1"># phi = ra - gmst, so with gmst = 0, phi is the right ascension</span>
+<span class="n">dec</span><span class="p">,</span> <span class="n">psi</span><span class="p">,</span> <span class="n">phi</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">1.0</span>
+
+<span class="n">nside</span> <span class="o">=</span> <span class="mi">64</span>
+<span class="n">theta</span><span class="p">,</span> <span class="n">ra</span> <span class="o">=</span> <span class="n">healpix</span><span class="o">.</span><span class="n">pix2ang</span><span class="p">(</span><span class="n">nside</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">healpix</span><span class="o">.</span><span class="n">nside2npix</span><span class="p">(</span><span class="n">nside</span><span class="p">)))</span>
+<span class="c1"># a band of constant angular distance from a point on the sky,</span>
+<span class="c1"># brightest near the true location</span>
+<span class="n">center</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="o">-</span><span class="mf">0.2</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">2.2</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="o">-</span><span class="mf">0.2</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mf">2.2</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="o">-</span><span class="mf">0.2</span><span class="p">)])</span>
+<span class="n">pix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">ra</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">ra</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">)])</span>
+<span class="n">true</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">dec</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">phi</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">dec</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">phi</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">dec</span><span class="p">)])</span>
+<span class="n">ring</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">center</span> <span class="o">@</span> <span class="n">true</span><span class="p">)</span>
+<span class="n">dist</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">center</span> <span class="o">@</span> <span class="n">pix</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">near</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">true</span> <span class="o">@</span> <span class="n">pix</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">prob</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">((</span><span class="n">dist</span> <span class="o">-</span> <span class="n">ring</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="mf">0.03</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="n">near</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="mf">0.5</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+<span class="n">skymap</span> <span class="o">=</span> <span class="n">SkyMap</span><span class="o">.</span><span class="n">from_healpix</span><span class="p">(</span><span class="n">prob</span> <span class="o">/</span> <span class="n">prob</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+
+<span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="n">projection</span><span class="o">=</span><span class="s2">&quot;mollweide&quot;</span><span class="p">)</span>
+<span class="n">plot_antenna_pattern</span><span class="p">(</span><span class="n">ifos</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Greys&quot;</span><span class="p">,</span> <span class="n">colorbar</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">plot_skymap</span><span class="p">(</span><span class="n">skymap</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">shade</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">contour_color</span><span class="o">=</span><span class="s2">&quot;tab:red&quot;</span><span class="p">,</span> <span class="n">true_ra</span><span class="o">=</span><span class="n">phi</span><span class="p">,</span> <span class="n">true_dec</span><span class="o">=</span><span class="n">dec</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;90% credible area: </span><span class="si">{</span><span class="n">skymap</span><span class="o">.</span><span class="n">credible_area</span><span class="p">(</span><span class="mf">0.9</span><span class="p">)</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> deg^2&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>90% credible area: 714 deg^2
+</pre></div>
+</div>
+<img alt="../_images/87ef14d2688b8e63805275e2714f0b02aef107d1fd343bedfa7648d074b39912.png" src="../_images/87ef14d2688b8e63805275e2714f0b02aef107d1fd343bedfa7648d074b39912.png" />
+</div>
+</div>
+</section>
+<section id="noise-and-power-spectral-densities">
+<h2>Noise and power spectral densities<a class="headerlink" href="#noise-and-power-spectral-densities" title="Link to this heading"></a></h2>
+<p>To inject our burst, we need detector noise. Rather than download real data, we’ll simulate
+stationary Gaussian noise colored by an analytic approximation of the Advanced LIGO design
+sensitivity. We’ll generate 64 seconds of background to estimate the PSD from, and another
+5 seconds to inject into.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">aligo_psd</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
+    <span class="c1"># analytic fit to the Advanced LIGO zero-detuned high-power</span>
+    <span class="c1"># design sensitivity, flattened below 10 Hz</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span> <span class="o">/</span> <span class="mi">215</span>
+    <span class="k">return</span> <span class="mf">1e-49</span> <span class="o">*</span> <span class="p">(</span><span class="n">x</span><span class="o">**-</span><span class="mf">4.14</span> <span class="o">-</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">x</span><span class="o">**-</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">111</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span><span class="o">**</span><span class="mi">4</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">colored_noise</span><span class="p">(</span><span class="n">psd_func</span><span class="p">,</span> <span class="n">num_channels</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">sample_rate</span><span class="p">):</span>
+    <span class="n">num</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">length</span> <span class="o">*</span> <span class="n">sample_rate</span><span class="p">)</span>
+    <span class="n">freqs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfftfreq</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">sample_rate</span><span class="p">)</span>
+    <span class="n">scale</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">psd_func</span><span class="p">(</span><span class="n">freqs</span><span class="p">)</span> <span class="o">*</span> <span class="n">num</span> <span class="o">*</span> <span class="n">sample_rate</span> <span class="o">/</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">white</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">num_channels</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">freqs</span><span class="p">))</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">num_channels</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">freqs</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">irfft</span><span class="p">(</span><span class="n">white</span> <span class="o">*</span> <span class="n">scale</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">num</span><span class="p">))</span>
+
+
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">background_length</span><span class="p">,</span> <span class="n">kernel_length</span> <span class="o">=</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">5</span>
+<span class="n">noise</span> <span class="o">=</span> <span class="n">colored_noise</span><span class="p">(</span><span class="n">aligo_psd</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ifos</span><span class="p">),</span> <span class="n">background_length</span> <span class="o">+</span> <span class="n">kernel_length</span><span class="p">,</span> <span class="n">sample_rate</span><span class="p">)</span>
+<span class="n">background</span><span class="p">,</span> <span class="n">X</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">noise</span><span class="p">,</span> <span class="p">[</span><span class="n">background_length</span> <span class="o">*</span> <span class="n">sample_rate</span><span class="p">,</span> <span class="n">kernel_length</span> <span class="o">*</span> <span class="n">sample_rate</span><span class="p">],</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span>  <span class="c1"># add a batch dimension: (1, num_ifos, time)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">background</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>torch.Size([2, 131072]) torch.Size([1, 2, 10240])
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">SpectralDensity</span></code> estimates the PSD of each channel with Welch’s method. <code class="docutils literal notranslate"><span class="pre">plot_asd</span></code> plots the
+amplitude spectral density, the square root of the PSD, one line per channel. It takes a PSD
+rather than an ASD, so the output of <code class="docutils literal notranslate"><span class="pre">SpectralDensity</span></code> can be passed straight in, along with the
+sample rate it was computed at to set the frequency of each bin. Calling it a second time on the
+same axis adds the design curve we simulated from.</p>
+<p>Note that strain PSDs are around <span class="math notranslate nohighlight">\(10^{-46}\,\mathrm{Hz}^{-1}\)</span>, below the smallest normal
+<code class="docutils literal notranslate"><span class="pre">float32</span></code>, so PSDs should be computed in double precision.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ml4gw.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_asd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ml4gw.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpectralDensity</span>
+
+<span class="n">fftlength</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">spectral_density</span> <span class="o">=</span> <span class="n">SpectralDensity</span><span class="p">(</span><span class="n">sample_rate</span><span class="p">,</span> <span class="n">fftlength</span><span class="p">,</span> <span class="n">average</span><span class="o">=</span><span class="s2">&quot;median&quot;</span><span class="p">)</span>
+<span class="n">psd</span> <span class="o">=</span> <span class="n">spectral_density</span><span class="p">(</span><span class="n">background</span><span class="p">)</span>  <span class="c1"># (num_ifos, num_freqs)</span>
+
+<span class="n">ax</span> <span class="o">=</span> <span class="n">plot_asd</span><span class="p">(</span><span class="n">psd</span><span class="p">,</span> <span class="n">sample_rate</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">ifos</span><span class="p">,</span> <span class="n">frange</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">1000</span><span class="p">),</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="n">freqs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+<span class="n">plot_asd</span><span class="p">(</span><span class="n">aligo_psd</span><span class="p">(</span><span class="n">freqs</span><span class="p">),</span> <span class="n">frequencies</span><span class="o">=</span><span class="n">freqs</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Design&quot;</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;k&quot;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mf">1e-24</span><span class="p">,</span> <span class="mf">3e-22</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/28a5ed87b498af85bb4ba5a6c86d62ea20f17c270cafe8e1ac868d5b78a9268a.png" src="../_images/28a5ed87b498af85bb4ba5a6c86d62ea20f17c270cafe8e1ac868d5b78a9268a.png" />
+</div>
+</div>
+</section>
+<section id="injection">
+<h2>Injection<a class="headerlink" href="#injection" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ml4gw.data.Injector</span></code> strings together the steps of an injection, each of which is its own
+module that you configure:</p>
+<ol class="arabic simple">
+<li><p>a <code class="docutils literal notranslate"><span class="pre">WaveformProjector</span></code> computes the strain each interferometer observes, including the light-travel
+time between them,</p></li>
+<li><p>the projected strain is added to the background, and</p></li>
+<li><p>a <code class="docutils literal notranslate"><span class="pre">Whiten</span></code> transform whitens the result with the background PSD, removing
+<code class="docutils literal notranslate"><span class="pre">fduration</span> <span class="pre">/</span> <span class="pre">2</span></code> seconds from each edge.</p></li>
+</ol>
+<p>Optionally, an <code class="docutils literal notranslate"><span class="pre">SnrRescaler</span></code> can rescale each waveform to a target signal-to-noise ratio, and
+<code class="docutils literal notranslate"><span class="pre">extrinsics_sampler</span></code> can sample sky locations on the fly. Here we’ll inject one sine-Gaussian at
+the sky location of our toy localization.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ml4gw.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">Injector</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ml4gw.gw</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute_network_snr</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ml4gw.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">WaveformProjector</span><span class="p">,</span> <span class="n">Whiten</span>
+
+<span class="n">fduration</span><span class="p">,</span> <span class="n">highpass</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">20</span>
+<span class="n">injector</span> <span class="o">=</span> <span class="n">Injector</span><span class="p">(</span>
+    <span class="n">projector</span><span class="o">=</span><span class="n">WaveformProjector</span><span class="p">(</span><span class="n">ifos</span><span class="p">,</span> <span class="n">sample_rate</span><span class="p">),</span>
+    <span class="n">whitener</span><span class="o">=</span><span class="n">Whiten</span><span class="p">(</span><span class="n">fduration</span><span class="p">,</span> <span class="n">sample_rate</span><span class="p">,</span> <span class="n">highpass</span><span class="o">=</span><span class="n">highpass</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="c1"># generate a waveform filling the whole kernel, so it&#39;s centered at 2.5 s</span>
+<span class="n">generator</span> <span class="o">=</span> <span class="n">SineGaussian</span><span class="p">(</span><span class="n">sample_rate</span><span class="p">,</span> <span class="n">kernel_length</span><span class="p">)</span>
+<span class="n">cross</span><span class="p">,</span> <span class="n">plus</span> <span class="o">=</span> <span class="n">generator</span><span class="p">(</span><span class="o">**</span><span class="n">batch</span><span class="p">(</span><span class="n">quality</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">frequency</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span> <span class="n">hrss</span><span class="o">=</span><span class="mf">1.5e-22</span><span class="p">,</span> <span class="n">phase</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">eccentricity</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">shifts</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+
+<span class="n">as_batch</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="n">v</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+<span class="c1"># Injector expects PSDs with a batch dimension: (batch, num_ifos, num_freqs)</span>
+<span class="n">whitened</span><span class="p">,</span> <span class="n">responses</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">injector</span><span class="p">(</span>
+    <span class="n">X</span><span class="p">,</span> <span class="n">psd</span><span class="p">[</span><span class="kc">None</span><span class="p">],</span> <span class="n">cross</span><span class="p">,</span> <span class="n">plus</span><span class="p">,</span> <span class="n">dec</span><span class="o">=</span><span class="n">as_batch</span><span class="p">(</span><span class="n">dec</span><span class="p">),</span> <span class="n">psi</span><span class="o">=</span><span class="n">as_batch</span><span class="p">(</span><span class="n">psi</span><span class="p">),</span> <span class="n">phi</span><span class="o">=</span><span class="n">as_batch</span><span class="p">(</span><span class="n">phi</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Whitened data: </span><span class="si">{</span><span class="nb">tuple</span><span class="p">(</span><span class="n">whitened</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="si">}</span><span class="s2">, responses: </span><span class="si">{</span><span class="nb">tuple</span><span class="p">(</span><span class="n">responses</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># SNR calculations need the PSD at the frequency resolution of the responses</span>
+<span class="n">psd_interp</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">functional</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">psd</span><span class="p">[</span><span class="kc">None</span><span class="p">],</span> <span class="n">size</span><span class="o">=</span><span class="n">responses</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">//</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">snr</span> <span class="o">=</span> <span class="n">compute_network_snr</span><span class="p">(</span><span class="n">responses</span><span class="p">,</span> <span class="n">psd_interp</span><span class="p">,</span> <span class="n">sample_rate</span><span class="p">,</span> <span class="n">highpass</span><span class="o">=</span><span class="n">highpass</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Network SNR: </span><span class="si">{</span><span class="n">snr</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Whitened data: (1, 2, 8192), responses: (1, 2, 10240)
+Network SNR: 30.5
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">plot_timeseries</span></code> plots each channel of a timeseries as its own line. The projected responses
+differ in amplitude and sign between the two detectors, and arrive a few milliseconds apart.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ml4gw.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_timeseries</span>
+
+<span class="n">ax</span> <span class="o">=</span> <span class="n">plot_timeseries</span><span class="p">(</span><span class="n">responses</span><span class="p">,</span> <span class="n">times</span><span class="o">=</span><span class="n">generator</span><span class="o">.</span><span class="n">times</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">ifos</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.06</span><span class="p">,</span> <span class="mf">0.06</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/4fad5e6583647853928e94fadad1417b3d1a5ce78a03b904554cbc70fcda5571.png" src="../_images/4fad5e6583647853928e94fadad1417b3d1a5ce78a03b904554cbc70fcda5571.png" />
+</div>
+</div>
+<p>In the whitened data, the burst is visible by eye in each detector. Calling <code class="docutils literal notranslate"><span class="pre">plot_timeseries</span></code>
+again on the same axis overlays the whitened signal alone, which we get by whitening the responses
+with the same PSD. Whitening crops <code class="docutils literal notranslate"><span class="pre">fduration</span> <span class="pre">/</span> <span class="pre">2</span></code> seconds from each edge, so the whitened kernel is
+4 seconds long and the burst sits at its center, which we’ll use as <span class="math notranslate nohighlight">\(t = 0\)</span> with <code class="docutils literal notranslate"><span class="pre">t0</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">whitened_signal</span> <span class="o">=</span> <span class="n">injector</span><span class="o">.</span><span class="n">whitener</span><span class="p">(</span><span class="n">responses</span><span class="p">,</span> <span class="n">psd_interp</span><span class="p">)</span>
+<span class="n">whitened_length</span> <span class="o">=</span> <span class="n">kernel_length</span> <span class="o">-</span> <span class="n">fduration</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;constrained&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">ifo</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">axs</span><span class="p">,</span> <span class="n">ifos</span><span class="p">)):</span>
+    <span class="n">plot_timeseries</span><span class="p">(</span><span class="n">whitened</span><span class="p">,</span> <span class="n">sample_rate</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">i</span><span class="p">),</span> <span class="n">t0</span><span class="o">=-</span><span class="n">whitened_length</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;0.7&quot;</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Data&quot;</span><span class="p">])</span>
+    <span class="n">plot_timeseries</span><span class="p">(</span><span class="n">whitened_signal</span><span class="p">,</span> <span class="n">sample_rate</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">i</span><span class="p">),</span> <span class="n">t0</span><span class="o">=-</span><span class="n">whitened_length</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Signal&quot;</span><span class="p">])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">ifo</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Whitened strain&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper right&quot;</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/87eb890dfa2e4fa5ee074064a1b452258abc0aa094d4b346ad9c56cfec528288.png" src="../_images/87eb890dfa2e4fa5ee074064a1b452258abc0aa094d4b346ad9c56cfec528288.png" />
+</div>
+</div>
+</section>
+<section id="time-frequency-analysis">
+<h2>Time-frequency analysis<a class="headerlink" href="#time-frequency-analysis" title="Link to this heading"></a></h2>
+<section id="q-transforms">
+<h3>Q-transforms<a class="headerlink" href="#q-transforms" title="Link to this heading"></a></h3>
+<p>The Q-transform tiles the time-frequency plane with windows of constant quality factor <span class="math notranslate nohighlight">\(Q\)</span>,
+which makes it well suited to bursts. <code class="docutils literal notranslate"><span class="pre">QScan</span></code> computes the transform for a range of <span class="math notranslate nohighlight">\(Q\)</span> values and
+returns the one with the loudest tile, interpolated onto a grid of shape <code class="docutils literal notranslate"><span class="pre">spectrogram_shape</span></code>.</p>
+<p>The interpolated rows are log-spaced in frequency, and where exactly they lie depends on the transform’s
+settings. <code class="docutils literal notranslate"><span class="pre">plot_qtransform</span></code> reads the frequency and time of each row and column from the transform
+that produced the spectrogram, so the axes are always correct. Note that <code class="docutils literal notranslate"><span class="pre">QScan</span></code> doesn’t report which <span class="math notranslate nohighlight">\(Q\)</span> it
+chose, so to plot its output without saying which, every <span class="math notranslate nohighlight">\(Q\)</span> plane needs the same frequency axis: pass
+an explicit <code class="docutils literal notranslate"><span class="pre">frange</span></code> and use <code class="docutils literal notranslate"><span class="pre">interpolation_method=&quot;spline&quot;</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ml4gw.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_qtransform</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ml4gw.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">QScan</span>
+
+<span class="n">qscan</span> <span class="o">=</span> <span class="n">QScan</span><span class="p">(</span>
+    <span class="n">duration</span><span class="o">=</span><span class="n">whitened_length</span><span class="p">,</span>
+    <span class="n">sample_rate</span><span class="o">=</span><span class="n">sample_rate</span><span class="p">,</span>
+    <span class="n">spectrogram_shape</span><span class="o">=</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">512</span><span class="p">),</span>
+    <span class="n">qrange</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">64</span><span class="p">],</span>
+    <span class="n">frange</span><span class="o">=</span><span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">500</span><span class="p">],</span>
+    <span class="n">interpolation_method</span><span class="o">=</span><span class="s2">&quot;spline&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">spectrogram</span> <span class="o">=</span> <span class="n">qscan</span><span class="p">(</span><span class="n">whitened</span><span class="o">.</span><span class="n">float</span><span class="p">())</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;constrained&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">ifo</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">axs</span><span class="p">,</span> <span class="n">ifos</span><span class="p">)):</span>
+    <span class="n">plot_qtransform</span><span class="p">(</span><span class="n">spectrogram</span><span class="p">,</span> <span class="n">qscan</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">i</span><span class="p">),</span> <span class="n">t0</span><span class="o">=-</span><span class="n">whitened_length</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">ifo</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/00691ec41b57d651882821fff0ac412b14a90af3af277b72d6389ef7a21e42b4.png" src="../_images/00691ec41b57d651882821fff0ac412b14a90af3af277b72d6389ef7a21e42b4.png" />
+</div>
+</div>
+</section>
+<section id="invertible-q-transforms-with-qtam">
+<h3>Invertible Q-transforms with QTAM<a class="headerlink" href="#invertible-q-transforms-with-qtam" title="Link to this heading"></a></h3>
+<p>The standard Q-transform keeps only the energy of each tile, so it can’t be undone. <code class="docutils literal notranslate"><span class="pre">SingleQTAM</span></code>
+implements the Q-transform amplitude modulation approach of
+<a class="reference external" href="https://github.com/dottormale/Qtransform_torch">L. Asprea</a>: it returns complex coefficients, one row per tile
+frequency, from which the original timeseries can be recovered with <code class="docutils literal notranslate"><span class="pre">inverse</span></code>. As long as <code class="docutils literal notranslate"><span class="pre">num_time</span></code> is
+large enough (the default), no information within the analysis band is lost.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ml4gw.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">SingleQTAM</span>
+
+<span class="n">qtam</span> <span class="o">=</span> <span class="n">SingleQTAM</span><span class="p">(</span><span class="n">whitened_length</span><span class="p">,</span> <span class="n">sample_rate</span><span class="p">,</span> <span class="n">q</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">frange</span><span class="o">=</span><span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">500</span><span class="p">])</span>
+<span class="n">Z</span> <span class="o">=</span> <span class="n">qtam</span><span class="p">(</span><span class="n">whitened</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>  <span class="c1"># complex, (num_ifos, num_freqs, num_time)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Coefficients: </span><span class="si">{</span><span class="nb">tuple</span><span class="p">(</span><span class="n">Z</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">Z</span><span class="o">.</span><span class="n">dtype</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">qtam</span><span class="o">.</span><span class="n">freqs</span><span class="p">)</span><span class="si">}</span><span class="s2"> tile frequencies&quot;</span><span class="p">)</span>
+
+<span class="c1"># the injected signal lies entirely within the analysis band,</span>
+<span class="c1"># so transforming it and inverting recovers it exactly</span>
+<span class="n">signal</span> <span class="o">=</span> <span class="n">whitened_signal</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">recovered</span> <span class="o">=</span> <span class="n">qtam</span><span class="o">.</span><span class="n">inverse</span><span class="p">(</span><span class="n">qtam</span><span class="p">(</span><span class="n">signal</span><span class="p">))</span>
+<span class="n">error</span> <span class="o">=</span> <span class="p">(</span><span class="n">recovered</span> <span class="o">-</span> <span class="n">signal</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">/</span> <span class="n">signal</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Max relative reconstruction error: </span><span class="si">{</span><span class="n">error</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Coefficients: (2, 43, 4097), torch.complex64, 43 tile frequencies
+Max relative reconstruction error: 3.1e-07
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">plot_qtransform</span></code> plots complex coefficients as energy, <span class="math notranslate nohighlight">\(|Z|^2\)</span>, with each row at its tile frequency.
+There’s no interpolation between rows, so the transform’s discrete frequency bins are visible as
+bands: the burst’s energy is concentrated in the few rows nearest its 120 Hz central frequency.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;constrained&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">ifo</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">axs</span><span class="p">,</span> <span class="n">ifos</span><span class="p">)):</span>
+    <span class="n">plot_qtransform</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">qtam</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">t0</span><span class="o">=-</span><span class="n">whitened_length</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">ifo</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/216424eeca928a8c010851b87401ba1595c0bca8c60927d6ed9fe9631fd31fdd.png" src="../_images/216424eeca928a8c010851b87401ba1595c0bca8c60927d6ed9fe9631fd31fdd.png" />
+</div>
+</div>
+<p>Because the transform is invertible, we can edit the coefficients and transform back. A simple way to
+denoise the data is to keep only the tiles that are much louder than typical noise in their row, and
+discard the rest. The reconstruction closely tracks the whitened signal we injected, without the noise.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">energy</span> <span class="o">=</span> <span class="n">Z</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="n">median</span> <span class="o">=</span> <span class="n">energy</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
+<span class="n">mask</span> <span class="o">=</span> <span class="n">energy</span> <span class="o">&gt;</span> <span class="mi">20</span> <span class="o">*</span> <span class="n">median</span>
+<span class="n">denoised</span> <span class="o">=</span> <span class="n">qtam</span><span class="o">.</span><span class="n">inverse</span><span class="p">(</span><span class="n">Z</span> <span class="o">*</span> <span class="n">mask</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Kept </span><span class="si">{</span><span class="n">mask</span><span class="o">.</span><span class="n">float</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2"> of tiles&quot;</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;constrained&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">ifo</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">axs</span><span class="p">,</span> <span class="n">ifos</span><span class="p">)):</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="o">-</span><span class="n">whitened_length</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="n">plot_timeseries</span><span class="p">(</span><span class="n">whitened</span><span class="p">,</span> <span class="n">sample_rate</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">i</span><span class="p">),</span> <span class="n">t0</span><span class="o">=</span><span class="n">t0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;0.8&quot;</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Data&quot;</span><span class="p">])</span>
+    <span class="n">plot_timeseries</span><span class="p">(</span><span class="n">whitened_signal</span><span class="p">,</span> <span class="n">sample_rate</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">i</span><span class="p">),</span> <span class="n">t0</span><span class="o">=</span><span class="n">t0</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Signal&quot;</span><span class="p">])</span>
+    <span class="n">plot_timeseries</span><span class="p">(</span><span class="n">denoised</span><span class="p">,</span> <span class="n">sample_rate</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">t0</span><span class="o">=</span><span class="n">t0</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;k&quot;</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Denoised&quot;</span><span class="p">])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">ifo</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Whitened strain&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper right&quot;</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Kept 0.18% of tiles
+</pre></div>
+</div>
+<img alt="../_images/b58504b6a48beef9b08a17d3234a28333a7bc7e515bcf39ca93b7c81f0c5f73f.png" src="../_images/b58504b6a48beef9b08a17d3234a28333a7bc7e515bcf39ca93b7c81f0c5f73f.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<p>We followed a burst from generation to time-frequency analysis:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ml4gw.waveforms.adhoc</span></code> generates batches of standard burst waveforms on CPU or GPU, and <code class="docutils literal notranslate"><span class="pre">MultiWaveform</span></code>
+combines them</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ml4gw.data.Injector</span></code> projects, injects, and whitens them, from modules you configure yourself</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">QScan</span></code> and <code class="docutils literal notranslate"><span class="pre">SingleQTAM</span></code> compute Q-transforms of batches of data, and <code class="docutils literal notranslate"><span class="pre">SingleQTAM</span></code> can be inverted</p></li>
+</ul>
+<p>and the plotting utilities in <code class="docutils literal notranslate"><span class="pre">ml4gw.plotting</span></code> for each step:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Plots</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plot_polarizations</span></code></p></td>
+<td><p>The polarizations of a waveform</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plot_timeseries</span></code></p></td>
+<td><p>Multichannel timeseries, such as projected or whitened strain</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plot_psd</span></code>, <code class="docutils literal notranslate"><span class="pre">plot_asd</span></code></p></td>
+<td><p>Power or amplitude spectral densities</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plot_antenna_pattern</span></code></p></td>
+<td><p>Interferometer and network antenna patterns on the sky</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plot_skymap</span></code></p></td>
+<td><p>Sky localizations from HEALPix maps or FITS files</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plot_qtransform</span></code></p></td>
+<td><p>The output of <code class="docutils literal notranslate"><span class="pre">SingleQTransform</span></code>, <code class="docutils literal notranslate"><span class="pre">QScan</span></code>, <code class="docutils literal notranslate"><span class="pre">SingleQTAM</span></code>, or <code class="docutils literal notranslate"><span class="pre">QTAMScan</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plot_spectrogram</span></code></p></td>
+<td><p>Any spectrogram with known frequency and time bins</p></td>
+</tr>
+</tbody>
+</table>
+<p>Since every one of these is a function of tensors that draws on an axis you can provide, they work just
+as well for checking a training batch inside a PyTorch Lightning callback as they do in a notebook.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ml4gw_lfi_tutorial.html" class="btn btn-neutral float-left" title="Tutorial on distribution approximation and posterior estimation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../api/ml4gw.html" class="btn btn-neutral float-right" title="ml4gw" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Ethan Marx &lt;emarx@mit.edu&gt;, Will Benoit &lt;benoi090@umn.edu&gt;, Deep Chatterjee &lt;deep1018@mit.edu&gt;.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

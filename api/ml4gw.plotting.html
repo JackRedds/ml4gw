@@ -19,10 +19,12 @@
         <script src="../_static/documentation_options.js?v=d048f138"></script>
         <script src="../_static/doctools.js?v=9a2dae69"></script>
         <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+        <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="ml4gw.plotting.skymap" href="ml4gw.plotting.skymap.html" />
+    <link rel="next" title="ml4gw.plotting.antenna" href="ml4gw.plotting.antenna.html" />
     <link rel="prev" title="ml4gw.nn.streaming.snapshotter" href="ml4gw.nn.streaming.snapshotter.html" /> 
 </head>
 
@@ -51,6 +53,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../usage.html">Example Usage</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_tutorial.html">Tutorial on the basics of <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_lfi_tutorial.html">Tutorial on distribution approximation and posterior estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_bursts_and_plotting.html">Burst waveforms, injection, and visualization with <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul class="current">
@@ -63,7 +66,11 @@
 <li class="toctree-l2"><a class="reference internal" href="ml4gw.gw.html">ml4gw.gw</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ml4gw.nn.html">ml4gw.nn</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">ml4gw.plotting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.plotting.antenna.html">ml4gw.plotting.antenna</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ml4gw.plotting.skymap.html">ml4gw.plotting.skymap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.plotting.spectral.html">ml4gw.plotting.spectral</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.plotting.timefrequency.html">ml4gw.plotting.timefrequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.plotting.waveforms.html">ml4gw.plotting.waveforms</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="ml4gw.skymap.html">ml4gw.skymap</a></li>
@@ -106,8 +113,20 @@
 <p class="rubric">Modules</p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="ml4gw.plotting.skymap.html#module-ml4gw.plotting.skymap" title="ml4gw.plotting.skymap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">skymap</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="ml4gw.plotting.antenna.html#module-ml4gw.plotting.antenna" title="ml4gw.plotting.antenna"><code class="xref py py-obj docutils literal notranslate"><span class="pre">antenna</span></code></a></p></td>
+<td><p>Mollweide plots of interferometer antenna patterns, computed with <code class="docutils literal notranslate"><span class="pre">ml4gw.gw.compute_antenna_responses</span></code>, in the same sky coordinates as <code class="docutils literal notranslate"><span class="pre">plot_skymap</span></code> so that the two can be compared or overlaid.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ml4gw.plotting.skymap.html#module-ml4gw.plotting.skymap" title="ml4gw.plotting.skymap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">skymap</span></code></a></p></td>
 <td><p>Mollweide plots of HEALPix sky localizations, e.g. from the FITS sky maps written by AMPLFI or HyperWave.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ml4gw.plotting.spectral.html#module-ml4gw.plotting.spectral" title="ml4gw.plotting.spectral"><code class="xref py py-obj docutils literal notranslate"><span class="pre">spectral</span></code></a></p></td>
+<td><p>Plots of the power spectral densities produced by <code class="docutils literal notranslate"><span class="pre">ml4gw.transforms.SpectralDensity</span></code>, <code class="docutils literal notranslate"><span class="pre">ml4gw.data.PsdEstimator</span></code> and <code class="docutils literal notranslate"><span class="pre">ml4gw.spectral</span></code>, e.g. to compare the noise in each interferometer::.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ml4gw.plotting.timefrequency.html#module-ml4gw.plotting.timefrequency" title="ml4gw.plotting.timefrequency"><code class="xref py py-obj docutils literal notranslate"><span class="pre">timefrequency</span></code></a></p></td>
+<td><p>Time-frequency plots of the spectrograms produced by <code class="docutils literal notranslate"><span class="pre">ml4gw.transforms</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ml4gw.plotting.waveforms.html#module-ml4gw.plotting.waveforms" title="ml4gw.plotting.waveforms"><code class="xref py py-obj docutils literal notranslate"><span class="pre">waveforms</span></code></a></p></td>
+<td><p>Plots of timeseries such as waveform polarizations, the strain they project onto each interferometer, and whitened data.</p></td>
 </tr>
 </tbody>
 </table>
@@ -118,7 +137,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="ml4gw.nn.streaming.snapshotter.html" class="btn btn-neutral float-left" title="ml4gw.nn.streaming.snapshotter" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="ml4gw.plotting.skymap.html" class="btn btn-neutral float-right" title="ml4gw.plotting.skymap" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="ml4gw.plotting.antenna.html" class="btn btn-neutral float-right" title="ml4gw.plotting.antenna" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -4,6 +4,12 @@ ml4gw.transforms.qtransform
 .. automodule:: ml4gw.transforms.qtransform
 
    
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      get_qs
+   
    .. rubric:: Classes
 
    .. autosummary::

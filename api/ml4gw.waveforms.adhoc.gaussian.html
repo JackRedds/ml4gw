@@ -19,6 +19,8 @@
         <script src="../_static/documentation_options.js?v=d048f138"></script>
         <script src="../_static/doctools.js?v=9a2dae69"></script>
         <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+        <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -51,6 +53,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../usage.html">Example Usage</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_tutorial.html">Tutorial on the basics of <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_lfi_tutorial.html">Tutorial on distribution approximation and posterior estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_bursts_and_plotting.html">Burst waveforms, injection, and visualization with <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul class="current">
@@ -122,7 +125,7 @@
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#ml4gw.waveforms.adhoc.gaussian.Gaussian" title="ml4gw.waveforms.adhoc.gaussian.Gaussian"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Gaussian</span></code></a>(sample_rate, duration)</p></td>
-<td><p></p></td>
+<td><p>Callable class for generating Gaussian burst waveforms, i.e. a Gaussian envelope with no carrier,.</p></td>
 </tr>
 </tbody>
 </table>
@@ -130,25 +133,57 @@
 <dt class="sig sig-object py" id="ml4gw.waveforms.adhoc.gaussian.Gaussian">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ml4gw.waveforms.adhoc.gaussian.</span></span><span class="sig-name descname"><span class="pre">Gaussian</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sample_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.waveforms.adhoc.gaussian.Gaussian" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></p>
+<p>Callable class for generating Gaussian burst waveforms, i.e. a
+Gaussian envelope with no carrier,</p>
+<div class="math notranslate nohighlight">
+\[h(t) = h_0 \exp\left(-\frac{t^2}{2\tau^2}\right),
+\qquad h_0 = \frac{h_{\rm rss}}{\sqrt{\sqrt{\pi}\,\tau}}\]</div>
+<p>centered on the middle sample of the time window, and split
+between the two polarizations by the angle <span class="math notranslate nohighlight">\(\psi\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[h_+ = h(t)\cos\psi, \qquad h_\times = h(t)\sin\psi\]</div>
+<p>so that <span class="math notranslate nohighlight">\(\int (h_+^2 + h_\times^2)\,dt = h_{\rm rss}^2\)</span>
+for any <span class="math notranslate nohighlight">\(\psi\)</span>. With <code class="docutils literal notranslate"><span class="pre">polarization</span> <span class="pre">=</span> <span class="pre">0</span></code> (the default)
+this matches <code class="docutils literal notranslate"><span class="pre">lalsimulation.SimBurstGaussian</span></code>, where all of
+the signal is in the plus polarization.</p>
+<p>Because the waveform has no carrier phase, <code class="docutils literal notranslate"><span class="pre">h_plus</span></code> and
+<code class="docutils literal notranslate"><span class="pre">h_cross</span></code> are always proportional to each other, so the
+signal is linearly polarized. Rotating between them is
+therefore degenerate with the polarization angle applied when
+projecting onto a detector: <span class="math notranslate nohighlight">\(\psi\)</span> here is equivalent
+to shifting the projection angle by <span class="math notranslate nohighlight">\(\psi / 2\)</span> (with a
+sign set by the projection convention).</p>
+<p>A final Tukey window (<code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">=</span> <span class="pre">0.5</span></code>) is applied over the
+whole time window to taper its edges, so <code class="docutils literal notranslate"><span class="pre">duration</span></code> (the
+Gaussian width) should be much shorter than the window.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>sample_rate</strong> (<em>float</em>)</p></li>
-<li><p><strong>duration</strong> (<em>float</em>)</p></li>
+<li><p><strong>sample_rate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) -- Sample rate of waveform in Hz</p></li>
+<li><p><strong>duration</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) -- Duration of the time window in seconds</p></li>
 </ul>
 </dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="ml4gw.waveforms.adhoc.gaussian.Gaussian.forward">
-<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hrss</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">polarization</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eccentricity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.waveforms.adhoc.gaussian.Gaussian.forward" title="Link to this definition"></a></dt>
-<dd><dl class="field-list simple">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hrss</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">polarization</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.waveforms.adhoc.gaussian.Gaussian.forward" title="Link to this definition"></a></dt>
+<dd><p>Generate Gaussian burst waveforms.</p>
+<dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>hrss</strong> (<em>Float</em><em>[</em><em>Tensor</em><em>, </em><em>'batch'</em><em>]</em>)</p></li>
-<li><p><strong>polarization</strong> (<em>Float</em><em>[</em><em>Tensor</em><em>, </em><em>'batch'</em><em>]</em>)</p></li>
-<li><p><strong>eccentricity</strong> (<em>Float</em><em>[</em><em>Tensor</em><em>, </em><em>'batch'</em><em>]</em>)</p></li>
-<li><p><strong>duration</strong> (<em>Float</em><em>[</em><em>Tensor</em><em>, </em><em>'batch'</em><em>]</em>)</p></li>
+<li><p><strong>hrss</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch']</span></code></span>) -- Root-sum-squared strain of the waveform,
+summed over both polarizations</p></li>
+<li><p><strong>duration</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch']</span></code></span>) -- Width <span class="math notranslate nohighlight">\(\tau\)</span> of the Gaussian envelope
+in seconds</p></li>
+<li><p><strong>polarization</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch']</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- Angle <span class="math notranslate nohighlight">\(\psi\)</span> in radians splitting <code class="docutils literal notranslate"><span class="pre">hrss</span></code>
+between the plus (<code class="docutils literal notranslate"><span class="pre">cos</span></code>) and cross (<code class="docutils literal notranslate"><span class="pre">sin</span></code>)
+polarizations. Defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code>, i.e. all of the
+signal in the plus polarization.</p></li>
 </ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tensors of cross and plus polarizations, each of
+shape <code class="docutils literal notranslate"><span class="pre">(batch,</span> <span class="pre">sample_rate</span> <span class="pre">*</span> <span class="pre">duration)</span></code></p>
 </dd>
 </dl>
 </dd></dl>

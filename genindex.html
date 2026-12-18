@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="usage.html">Example Usage</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorials/ml4gw_tutorial.html">Tutorial on the basics of <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorials/ml4gw_lfi_tutorial.html">Tutorial on distribution approximation and posterior estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/ml4gw_bursts_and_plotting.html">Burst waveforms, injection, and visualization with <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul>
@@ -111,6 +112,8 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/ml4gw.nn.autoencoder.skip_connection.html#ml4gw.nn.autoencoder.skip_connection.AddSkipConnect">AddSkipConnect (class in ml4gw.nn.autoencoder.skip_connection)</a>
 </li>
+      <li><a href="api/ml4gw.waveforms.conversion.html#ml4gw.waveforms.conversion.aligned_to_lalsimulation_parameters">aligned_to_lalsimulation_parameters() (in module ml4gw.waveforms.conversion)</a>
+</li>
       <li><a href="api/ml4gw.waveforms.cbc.phenom_d.html#ml4gw.waveforms.cbc.phenom_d.IMRPhenomD.alpha1Fit">alpha1Fit() (ml4gw.waveforms.cbc.phenom_d.IMRPhenomD method)</a>
 </li>
       <li><a href="api/ml4gw.waveforms.cbc.phenom_d.html#ml4gw.waveforms.cbc.phenom_d.IMRPhenomD.alpha2Fit">alpha2Fit() (ml4gw.waveforms.cbc.phenom_d.IMRPhenomD method)</a>
@@ -119,10 +122,10 @@
 </li>
       <li><a href="api/ml4gw.waveforms.cbc.phenom_d.html#ml4gw.waveforms.cbc.phenom_d.IMRPhenomD.alpha4Fit">alpha4Fit() (ml4gw.waveforms.cbc.phenom_d.IMRPhenomD method)</a>
 </li>
-      <li><a href="api/ml4gw.waveforms.cbc.phenom_d.html#ml4gw.waveforms.cbc.phenom_d.IMRPhenomD.alpha5Fit">alpha5Fit() (ml4gw.waveforms.cbc.phenom_d.IMRPhenomD method)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/ml4gw.waveforms.cbc.phenom_d.html#ml4gw.waveforms.cbc.phenom_d.IMRPhenomD.alpha5Fit">alpha5Fit() (ml4gw.waveforms.cbc.phenom_d.IMRPhenomD method)</a>
+</li>
       <li><a href="api/ml4gw.waveforms.cbc.phenom_d.html#ml4gw.waveforms.cbc.phenom_d.IMRPhenomD.AmpIntColFitCoeff">AmpIntColFitCoeff() (ml4gw.waveforms.cbc.phenom_d.IMRPhenomD method)</a>
 </li>
       <li><a href="api/ml4gw.utils.healpix.html#ml4gw.utils.healpix.ang2pix">ang2pix() (in module ml4gw.utils.healpix)</a>
@@ -197,6 +200,8 @@
 <h2 id="C">C</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/ml4gw.utils.slicing.html#ml4gw.utils.slicing.center_on_peak">center_on_peak() (in module ml4gw.utils.slicing)</a>
+</li>
       <li><a href="api/ml4gw.transforms.scaler.html#ml4gw.transforms.scaler.ChannelWiseScaler">ChannelWiseScaler (class in ml4gw.transforms.scaler)</a>
 </li>
       <li><a href="api/ml4gw.waveforms.cbc.phenom_d.html#ml4gw.waveforms.cbc.phenom_d.IMRPhenomD.chiPN">chiPN() (ml4gw.waveforms.cbc.phenom_d.IMRPhenomD method)</a>
@@ -352,6 +357,10 @@
       <ul>
         <li><a href="api/ml4gw.augmentations.html#ml4gw.augmentations.SignalReverser.forward">(ml4gw.augmentations.SignalReverser method)</a>
 </li>
+        <li><a href="api/ml4gw.augmentations.html#ml4gw.augmentations.TimeAndPhaseShifter.forward">(ml4gw.augmentations.TimeAndPhaseShifter method)</a>
+</li>
+        <li><a href="api/ml4gw.augmentations.html#ml4gw.augmentations.TimeTranslator.forward">(ml4gw.augmentations.TimeTranslator method)</a>
+</li>
         <li><a href="api/ml4gw.data.html#ml4gw.data.Injector.forward">(ml4gw.data.Injector method)</a>
 </li>
         <li><a href="api/ml4gw.data.html#ml4gw.data.PsdEstimator.forward">(ml4gw.data.PsdEstimator method)</a>
@@ -393,6 +402,10 @@
         <li><a href="api/ml4gw.transforms.integrator.html#ml4gw.transforms.integrator.TophatIntegrator.forward">(ml4gw.transforms.integrator.TophatIntegrator method)</a>
 </li>
         <li><a href="api/ml4gw.transforms.pearson.html#ml4gw.transforms.pearson.ShiftedPearsonCorrelation.forward">(ml4gw.transforms.pearson.ShiftedPearsonCorrelation method)</a>
+</li>
+        <li><a href="api/ml4gw.transforms.qtam.html#ml4gw.transforms.qtam.QTAMScan.forward">(ml4gw.transforms.qtam.QTAMScan method)</a>
+</li>
+        <li><a href="api/ml4gw.transforms.qtam.html#ml4gw.transforms.qtam.SingleQTAM.forward">(ml4gw.transforms.qtam.SingleQTAM method)</a>
 </li>
         <li><a href="api/ml4gw.transforms.qtransform.html#ml4gw.transforms.qtransform.QScan.forward">(ml4gw.transforms.qtransform.QScan method)</a>
 </li>
@@ -475,11 +488,15 @@
 </li>
       <li><a href="api/ml4gw.waveforms.cbc.phenom_p.html#ml4gw.waveforms.cbc.phenom_p.IMRPhenomPv2.get_Amp0">get_Amp0() (ml4gw.waveforms.cbc.phenom_p.IMRPhenomPv2 method)</a>
 </li>
+      <li><a href="api/ml4gw.transforms.qtam.html#ml4gw.transforms.qtam.get_center_frange">get_center_frange() (in module ml4gw.transforms.qtam)</a>
+</li>
       <li><a href="api/ml4gw.transforms.qtransform.html#ml4gw.transforms.qtransform.QTile.get_data_indices">get_data_indices() (ml4gw.transforms.qtransform.QTile method)</a>
 </li>
       <li><a href="api/ml4gw.transforms.qtransform.html#ml4gw.transforms.qtransform.SingleQTransform.get_freqs">get_freqs() (ml4gw.transforms.qtransform.SingleQTransform method)</a>
 </li>
       <li><a href="api/ml4gw.waveforms.generator.html#ml4gw.waveforms.generator.TimeDomainCBCWaveformGenerator.get_frequencies">get_frequencies() (ml4gw.waveforms.generator.TimeDomainCBCWaveformGenerator method)</a>
+</li>
+      <li><a href="api/ml4gw.transforms.qtam.html#ml4gw.transforms.qtam.get_geometric_freqs">get_geometric_freqs() (in module ml4gw.transforms.qtam)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -491,16 +508,24 @@
         <li><a href="api/ml4gw.nn.streaming.snapshotter.html#ml4gw.nn.streaming.snapshotter.Snapshotter.get_initial_state">(ml4gw.nn.streaming.snapshotter.Snapshotter method)</a>
 </li>
       </ul></li>
-      <li><a href="api/ml4gw.transforms.qtransform.html#ml4gw.transforms.qtransform.SingleQTransform.get_max_energy">get_max_energy() (ml4gw.transforms.qtransform.SingleQTransform method)</a>
+      <li><a href="api/ml4gw.transforms.qtam.html#ml4gw.transforms.qtam.SingleQTAM.get_max_energy">get_max_energy() (ml4gw.transforms.qtam.SingleQTAM method)</a>
+
+      <ul>
+        <li><a href="api/ml4gw.transforms.qtransform.html#ml4gw.transforms.qtransform.SingleQTransform.get_max_energy">(ml4gw.transforms.qtransform.SingleQTransform method)</a>
 </li>
+      </ul></li>
       <li><a href="api/ml4gw.nn.autoencoder.skip_connection.html#ml4gw.nn.autoencoder.skip_connection.ConcatSkipConnect.get_out_channels">get_out_channels() (ml4gw.nn.autoencoder.skip_connection.ConcatSkipConnect method)</a>
 
       <ul>
         <li><a href="api/ml4gw.nn.autoencoder.skip_connection.html#ml4gw.nn.autoencoder.skip_connection.SkipConnection.get_out_channels">(ml4gw.nn.autoencoder.skip_connection.SkipConnection method)</a>
 </li>
       </ul></li>
-      <li><a href="api/ml4gw.transforms.qtransform.html#ml4gw.transforms.qtransform.QScan.get_qs">get_qs() (ml4gw.transforms.qtransform.QScan method)</a>
+      <li><a href="api/ml4gw.transforms.qtransform.html#ml4gw.transforms.qtransform.get_qs">get_qs() (in module ml4gw.transforms.qtransform)</a>
+
+      <ul>
+        <li><a href="api/ml4gw.transforms.qtransform.html#ml4gw.transforms.qtransform.QScan.get_qs">(ml4gw.transforms.qtransform.QScan method)</a>
 </li>
+      </ul></li>
       <li><a href="api/ml4gw.transforms.qtransform.html#ml4gw.transforms.qtransform.QTile.get_window">get_window() (ml4gw.transforms.qtransform.QTile method)</a>
 </li>
       <li><a href="api/ml4gw.nn.norm.html#ml4gw.nn.norm.GroupNorm1D">GroupNorm1D (class in ml4gw.nn.norm)</a>
@@ -533,16 +558,22 @@
 </li>
       <li><a href="api/ml4gw.data.html#ml4gw.data.Injector">Injector (class in ml4gw.data)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/ml4gw.dataloading.in_memory_dataset.html#ml4gw.dataloading.in_memory_dataset.InMemoryDataset">InMemoryDataset (class in ml4gw.dataloading.in_memory_dataset)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/ml4gw.utils.interferometer.html#ml4gw.utils.interferometer.InterferometerGeometry">InterferometerGeometry (class in ml4gw.utils.interferometer)</a>
 </li>
       <li><a href="api/ml4gw.transforms.qtransform.html#ml4gw.transforms.qtransform.SingleQTransform.interpolate">interpolate() (ml4gw.transforms.qtransform.SingleQTransform method)</a>
 
       <ul>
         <li><a href="api/ml4gw.waveforms.cbc.phenom_p.html#ml4gw.waveforms.cbc.phenom_p.IMRPhenomPv2.interpolate">(ml4gw.waveforms.cbc.phenom_p.IMRPhenomPv2 method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/ml4gw.transforms.qtam.html#ml4gw.transforms.qtam.QTAMScan.inverse">inverse() (ml4gw.transforms.qtam.QTAMScan method)</a>
+
+      <ul>
+        <li><a href="api/ml4gw.transforms.qtam.html#ml4gw.transforms.qtam.SingleQTAM.inverse">(ml4gw.transforms.qtam.SingleQTAM method)</a>
 </li>
       </ul></li>
       <li><a href="api/ml4gw.skymap.html#ml4gw.skymap.SkyMap.ipix">ipix (ml4gw.skymap.SkyMap property)</a>
@@ -575,6 +606,10 @@
 <h2 id="M">M</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/ml4gw.transforms.qtam.html#ml4gw.transforms.qtam.make_window">make_window() (in module ml4gw.transforms.qtam)</a>
+</li>
+      <li><a href="api/ml4gw.waveforms.adhoc.white_noise_burst.html#ml4gw.waveforms.adhoc.white_noise_burst.WhiteNoiseBurst.manual_seed">manual_seed() (ml4gw.waveforms.adhoc.white_noise_burst.WhiteNoiseBurst method)</a>
+</li>
       <li><a href="api/ml4gw.nn.autoencoder.utils.html#ml4gw.nn.autoencoder.utils.match_size">match_size() (in module ml4gw.nn.autoencoder.utils)</a>
 </li>
       <li><a href="api/ml4gw.spectral.html#ml4gw.spectral.median">median() (in module ml4gw.spectral)</a>
@@ -752,10 +787,38 @@
 </li>
       </ul></li>
       <li>
+    ml4gw.plotting.antenna
+
+      <ul>
+        <li><a href="api/ml4gw.plotting.antenna.html#module-ml4gw.plotting.antenna">module</a>
+</li>
+      </ul></li>
+      <li>
     ml4gw.plotting.skymap
 
       <ul>
         <li><a href="api/ml4gw.plotting.skymap.html#module-ml4gw.plotting.skymap">module</a>
+</li>
+      </ul></li>
+      <li>
+    ml4gw.plotting.spectral
+
+      <ul>
+        <li><a href="api/ml4gw.plotting.spectral.html#module-ml4gw.plotting.spectral">module</a>
+</li>
+      </ul></li>
+      <li>
+    ml4gw.plotting.timefrequency
+
+      <ul>
+        <li><a href="api/ml4gw.plotting.timefrequency.html#module-ml4gw.plotting.timefrequency">module</a>
+</li>
+      </ul></li>
+      <li>
+    ml4gw.plotting.waveforms
+
+      <ul>
+        <li><a href="api/ml4gw.plotting.waveforms.html#module-ml4gw.plotting.waveforms">module</a>
 </li>
       </ul></li>
       <li>
@@ -805,6 +868,13 @@
 
       <ul>
         <li><a href="api/ml4gw.transforms.pearson.html#module-ml4gw.transforms.pearson">module</a>
+</li>
+      </ul></li>
+      <li>
+    ml4gw.transforms.qtam
+
+      <ul>
+        <li><a href="api/ml4gw.transforms.qtam.html#module-ml4gw.transforms.qtam">module</a>
 </li>
       </ul></li>
       <li>
@@ -912,6 +982,8 @@
         <li><a href="api/ml4gw.waveforms.html#module-ml4gw.waveforms">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     ml4gw.waveforms.adhoc
 
@@ -926,8 +998,6 @@
         <li><a href="api/ml4gw.waveforms.adhoc.cosmic_string.html#module-ml4gw.waveforms.adhoc.cosmic_string">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     ml4gw.waveforms.adhoc.gaussian
 
@@ -1092,7 +1162,15 @@
 </li>
         <li><a href="api/ml4gw.plotting.html#module-ml4gw.plotting">ml4gw.plotting</a>
 </li>
+        <li><a href="api/ml4gw.plotting.antenna.html#module-ml4gw.plotting.antenna">ml4gw.plotting.antenna</a>
+</li>
         <li><a href="api/ml4gw.plotting.skymap.html#module-ml4gw.plotting.skymap">ml4gw.plotting.skymap</a>
+</li>
+        <li><a href="api/ml4gw.plotting.spectral.html#module-ml4gw.plotting.spectral">ml4gw.plotting.spectral</a>
+</li>
+        <li><a href="api/ml4gw.plotting.timefrequency.html#module-ml4gw.plotting.timefrequency">ml4gw.plotting.timefrequency</a>
+</li>
+        <li><a href="api/ml4gw.plotting.waveforms.html#module-ml4gw.plotting.waveforms">ml4gw.plotting.waveforms</a>
 </li>
         <li><a href="api/ml4gw.skymap.html#module-ml4gw.skymap">ml4gw.skymap</a>
 </li>
@@ -1107,6 +1185,8 @@
         <li><a href="api/ml4gw.transforms.integrator.html#module-ml4gw.transforms.integrator">ml4gw.transforms.integrator</a>
 </li>
         <li><a href="api/ml4gw.transforms.pearson.html#module-ml4gw.transforms.pearson">ml4gw.transforms.pearson</a>
+</li>
+        <li><a href="api/ml4gw.transforms.qtam.html#module-ml4gw.transforms.qtam">ml4gw.transforms.qtam</a>
 </li>
         <li><a href="api/ml4gw.transforms.qtransform.html#module-ml4gw.transforms.qtransform">ml4gw.transforms.qtransform</a>
 </li>
@@ -1175,6 +1255,8 @@
         <li><a href="api/ml4gw.waveforms.generator.html#module-ml4gw.waveforms.generator">ml4gw.waveforms.generator</a>
 </li>
       </ul></li>
+      <li><a href="api/ml4gw.waveforms.adhoc.morlet_gabor.html#ml4gw.waveforms.adhoc.morlet_gabor.morlet_gabor_hrss">morlet_gabor_hrss() (in module ml4gw.waveforms.adhoc.morlet_gabor)</a>
+</li>
       <li><a href="api/ml4gw.waveforms.adhoc.morlet_gabor.html#ml4gw.waveforms.adhoc.morlet_gabor.MorletGabor">MorletGabor (class in ml4gw.waveforms.adhoc.morlet_gabor)</a>
 </li>
       <li><a href="api/ml4gw.transforms.spectrogram.html#ml4gw.transforms.spectrogram.MultiResolutionSpectrogram">MultiResolutionSpectrogram (class in ml4gw.transforms.spectrogram)</a>
@@ -1249,8 +1331,6 @@
 </li>
       <li><a href="api/ml4gw.waveforms.cbc.phenom_p.html#ml4gw.waveforms.cbc.phenom_p.IMRPhenomPv2.PhenomPCoreTwistUp">PhenomPCoreTwistUp() (ml4gw.waveforms.cbc.phenom_p.IMRPhenomPv2 method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/ml4gw.waveforms.cbc.phenom_p.html#ml4gw.waveforms.cbc.phenom_p.IMRPhenomPv2.PhenomPOneFrequency">PhenomPOneFrequency() (ml4gw.waveforms.cbc.phenom_p.IMRPhenomPv2 method)</a>
 </li>
       <li><a href="api/ml4gw.waveforms.cbc.phenom_p.html#ml4gw.waveforms.cbc.phenom_p.IMRPhenomPv2.phP_get_fRD_fdamp">phP_get_fRD_fdamp() (ml4gw.waveforms.cbc.phenom_p.IMRPhenomPv2 method)</a>
@@ -1259,13 +1339,31 @@
 </li>
       <li><a href="api/ml4gw.skymap.html#ml4gw.skymap.SkyMap.pixel_area">pixel_area (ml4gw.skymap.SkyMap property)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/ml4gw.skymap.html#ml4gw.skymap.SkyMap.pixel_index">pixel_index() (ml4gw.skymap.SkyMap method)</a>
 </li>
+      <li><a href="api/ml4gw.plotting.antenna.html#ml4gw.plotting.antenna.plot_antenna_pattern">plot_antenna_pattern() (in module ml4gw.plotting.antenna)</a>
+</li>
+      <li><a href="api/ml4gw.plotting.spectral.html#ml4gw.plotting.spectral.plot_asd">plot_asd() (in module ml4gw.plotting.spectral)</a>
+</li>
+      <li><a href="api/ml4gw.plotting.waveforms.html#ml4gw.plotting.waveforms.plot_polarizations">plot_polarizations() (in module ml4gw.plotting.waveforms)</a>
+</li>
+      <li><a href="api/ml4gw.plotting.spectral.html#ml4gw.plotting.spectral.plot_psd">plot_psd() (in module ml4gw.plotting.spectral)</a>
+</li>
+      <li><a href="api/ml4gw.plotting.timefrequency.html#ml4gw.plotting.timefrequency.plot_qtransform">plot_qtransform() (in module ml4gw.plotting.timefrequency)</a>
+</li>
       <li><a href="api/ml4gw.plotting.skymap.html#ml4gw.plotting.skymap.plot_skymap">plot_skymap() (in module ml4gw.plotting.skymap)</a>
+</li>
+      <li><a href="api/ml4gw.plotting.timefrequency.html#ml4gw.plotting.timefrequency.plot_spectrogram">plot_spectrogram() (in module ml4gw.plotting.timefrequency)</a>
+</li>
+      <li><a href="api/ml4gw.plotting.waveforms.html#ml4gw.plotting.waveforms.plot_timeseries">plot_timeseries() (in module ml4gw.plotting.waveforms)</a>
 </li>
       <li><a href="api/ml4gw.gw.html#ml4gw.gw.plus">plus() (in module ml4gw.gw)</a>
 </li>
       <li><a href="api/ml4gw.distributions.html#ml4gw.distributions.PowerLaw">PowerLaw (class in ml4gw.distributions)</a>
+</li>
+      <li><a href="api/ml4gw.waveforms.conversion.html#ml4gw.waveforms.conversion.precessing_to_lalsimulation_parameters">precessing_to_lalsimulation_parameters() (in module ml4gw.waveforms.conversion)</a>
 </li>
       <li><a href="api/ml4gw.skymap.html#ml4gw.skymap.SkyMap.prob">prob (ml4gw.skymap.SkyMap property)</a>
 </li>
@@ -1283,6 +1381,8 @@
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/ml4gw.transforms.qtam.html#ml4gw.transforms.qtam.QTAMScan">QTAMScan (class in ml4gw.transforms.qtam)</a>
+</li>
       <li><a href="api/ml4gw.transforms.qtransform.html#ml4gw.transforms.qtransform.QTile">QTile (class in ml4gw.transforms.qtransform)</a>
 </li>
   </ul></td>
@@ -1361,12 +1461,14 @@
 </li>
       <li><a href="api/ml4gw.waveforms.adhoc.sine_gaussian.html#ml4gw.waveforms.adhoc.sine_gaussian.SineGaussian">SineGaussian (class in ml4gw.waveforms.adhoc.sine_gaussian)</a>
 </li>
-      <li><a href="api/ml4gw.transforms.qtransform.html#ml4gw.transforms.qtransform.SingleQTransform">SingleQTransform (class in ml4gw.transforms.qtransform)</a>
+      <li><a href="api/ml4gw.transforms.qtam.html#ml4gw.transforms.qtam.SingleQTAM">SingleQTAM (class in ml4gw.transforms.qtam)</a>
 </li>
-      <li><a href="api/ml4gw.waveforms.generator.html#ml4gw.waveforms.generator.TimeDomainCBCWaveformGenerator.size">size (ml4gw.waveforms.generator.TimeDomainCBCWaveformGenerator property)</a>
+      <li><a href="api/ml4gw.transforms.qtransform.html#ml4gw.transforms.qtransform.SingleQTransform">SingleQTransform (class in ml4gw.transforms.qtransform)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/ml4gw.waveforms.generator.html#ml4gw.waveforms.generator.TimeDomainCBCWaveformGenerator.size">size (ml4gw.waveforms.generator.TimeDomainCBCWaveformGenerator property)</a>
+</li>
       <li><a href="api/ml4gw.nn.autoencoder.skip_connection.html#ml4gw.nn.autoencoder.skip_connection.SkipConnection">SkipConnection (class in ml4gw.nn.autoencoder.skip_connection)</a>
 </li>
       <li><a href="api/ml4gw.skymap.html#ml4gw.skymap.SkyMap">SkyMap (class in ml4gw.skymap)</a>
@@ -1421,13 +1523,17 @@
 </li>
       <li><a href="api/ml4gw.waveforms.cbc.taylorf2.html#ml4gw.waveforms.cbc.taylorf2.TaylorF2.taylorf2_amplitude">taylorf2_amplitude() (ml4gw.waveforms.cbc.taylorf2.TaylorF2 method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/ml4gw.waveforms.cbc.taylorf2.html#ml4gw.waveforms.cbc.taylorf2.TaylorF2.taylorf2_htilde">taylorf2_htilde() (ml4gw.waveforms.cbc.taylorf2.TaylorF2 method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/ml4gw.waveforms.cbc.taylorf2.html#ml4gw.waveforms.cbc.taylorf2.TaylorF2.taylorf2_phase">taylorf2_phase() (ml4gw.waveforms.cbc.taylorf2.TaylorF2 method)</a>
 </li>
+      <li><a href="api/ml4gw.augmentations.html#ml4gw.augmentations.TimeAndPhaseShifter">TimeAndPhaseShifter (class in ml4gw.augmentations)</a>
+</li>
       <li><a href="api/ml4gw.waveforms.generator.html#ml4gw.waveforms.generator.TimeDomainCBCWaveformGenerator">TimeDomainCBCWaveformGenerator (class in ml4gw.waveforms.generator)</a>
+</li>
+      <li><a href="api/ml4gw.augmentations.html#ml4gw.augmentations.TimeTranslator">TimeTranslator (class in ml4gw.augmentations)</a>
 </li>
       <li><a href="api/ml4gw.transforms.integrator.html#ml4gw.transforms.integrator.TophatIntegrator">TophatIntegrator (class in ml4gw.transforms.integrator)</a>
 </li>

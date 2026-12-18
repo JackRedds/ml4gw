@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="python" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ml4gw.plotting.timefrequency &mdash; ml4gw  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=d048f138"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ml4gw.plotting.waveforms" href="ml4gw.plotting.waveforms.html" />
+    <link rel="prev" title="ml4gw.plotting.spectral" href="ml4gw.plotting.spectral.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ml4gw
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Example Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_tutorial.html">Tutorial on the basics of <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_lfi_tutorial.html">Tutorial on distribution approximation and posterior estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_bursts_and_plotting.html">Burst waveforms, injection, and visualization with <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="ml4gw.html">ml4gw</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.augmentations.html">ml4gw.augmentations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.constants.html">ml4gw.constants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.data.html">ml4gw.data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.dataloading.html">ml4gw.dataloading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.distributions.html">ml4gw.distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.gw.html">ml4gw.gw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.nn.html">ml4gw.nn</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="ml4gw.plotting.html">ml4gw.plotting</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.plotting.antenna.html">ml4gw.plotting.antenna</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.plotting.skymap.html">ml4gw.plotting.skymap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.plotting.spectral.html">ml4gw.plotting.spectral</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">ml4gw.plotting.timefrequency</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ml4gw.plotting.timefrequency.plot_qtransform"><code class="docutils literal notranslate"><span class="pre">plot_qtransform()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ml4gw.plotting.timefrequency.plot_spectrogram"><code class="docutils literal notranslate"><span class="pre">plot_spectrogram()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.plotting.waveforms.html">ml4gw.plotting.waveforms</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.skymap.html">ml4gw.skymap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.spectral.html">ml4gw.spectral</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.transforms.html">ml4gw.transforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.types.html">ml4gw.types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.waveforms.html">ml4gw.waveforms</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ml4gw.utils.html">ml4gw.utils</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ml4gw</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="ml4gw.html">ml4gw</a></li>
+          <li class="breadcrumb-item"><a href="ml4gw.plotting.html">ml4gw.plotting</a></li>
+      <li class="breadcrumb-item active">ml4gw.plotting.timefrequency</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/ml4gw.plotting.timefrequency.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-ml4gw.plotting.timefrequency">
+<span id="ml4gw-plotting-timefrequency"></span><h1>ml4gw.plotting.timefrequency<a class="headerlink" href="#module-ml4gw.plotting.timefrequency" title="Link to this heading"></a></h1>
+<p>Time-frequency plots of the spectrograms produced by
+<code class="docutils literal notranslate"><span class="pre">ml4gw.transforms</span></code>. <code class="docutils literal notranslate"><span class="pre">plot_qtransform</span></code> reads the frequency and time
+axes directly from the transform that produced a spectrogram, so that
+Q-transform rows are drawn at the frequencies they actually represent,
+while <code class="docutils literal notranslate"><span class="pre">plot_spectrogram</span></code> is a general-purpose function for any
+spectrogram whose bin centers are known.</p>
+<p>As with <code class="docutils literal notranslate"><span class="pre">plot_skymap</span></code>, plots are drawn onto a caller-provided axis
+when one is given, so that styling and layout are left to the caller:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">qscan</span> <span class="o">=</span> <span class="n">QScan</span><span class="p">(</span><span class="n">duration</span><span class="p">,</span> <span class="n">sample_rate</span><span class="p">,</span> <span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">512</span><span class="p">),</span> <span class="n">frange</span><span class="o">=</span><span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">500</span><span class="p">])</span>
+<span class="n">spec</span> <span class="o">=</span> <span class="n">qscan</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>  <span class="c1"># X has shape (B, C, T)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">ifo</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">axs</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;H1&quot;</span><span class="p">,</span> <span class="s2">&quot;L1&quot;</span><span class="p">])):</span>
+    <span class="n">plot_qtransform</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">qscan</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">i</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">ifo</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="rubric">Functions</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ml4gw.plotting.timefrequency.plot_qtransform" title="ml4gw.plotting.timefrequency.plot_qtransform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_qtransform</span></code></a>(spectrogram, transform[, ...])</p></td>
+<td><p>Plot the output of a Q-transform, with the frequency and time axes taken from the transform that produced it.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ml4gw.plotting.timefrequency.plot_spectrogram" title="ml4gw.plotting.timefrequency.plot_spectrogram"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_spectrogram</span></code></a>(spectrogram, frequencies, times)</p></td>
+<td><p>Plot a spectrogram whose frequency and time bin centers are known.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py function">
+<dt class="sig sig-object py" id="ml4gw.plotting.timefrequency.plot_qtransform">
+<span class="sig-prename descclassname"><span class="pre">ml4gw.plotting.timefrequency.</span></span><span class="sig-name descname"><span class="pre">plot_qtransform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transform</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'viridis'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colorbar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colorbar_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.plotting.timefrequency.plot_qtransform" title="Link to this definition"></a></dt>
+<dd><p>Plot the output of a Q-transform, with the frequency and time
+axes taken from the transform that produced it.</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">SingleQTransform</span></code> and <code class="docutils literal notranslate"><span class="pre">QScan</span></code>, the frequency of each
+row accounts for how the Q-tiles were interpolated. For
+<code class="docutils literal notranslate"><span class="pre">SingleQTAM</span></code> and <code class="docutils literal notranslate"><span class="pre">QTAMScan</span></code>, rows are plotted at the
+transform's <code class="docutils literal notranslate"><span class="pre">freqs</span></code> and complex coefficients are plotted as
+energy, <code class="docutils literal notranslate"><span class="pre">abs(Z)</span> <span class="pre">**</span> <span class="pre">2</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>spectrogram</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) -- Output of <code class="docutils literal notranslate"><span class="pre">transform</span></code>, with shape
+<code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">num_freqs,</span> <span class="pre">num_times)</span></code></p></li>
+<li><p><strong>transform</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="ml4gw.transforms.qtransform.html#ml4gw.transforms.qtransform.SingleQTransform" title="ml4gw.transforms.qtransform.SingleQTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">SingleQTransform</span></code></a> | <a class="reference internal" href="ml4gw.transforms.qtransform.html#ml4gw.transforms.qtransform.QScan" title="ml4gw.transforms.qtransform.QScan"><code class="xref py py-class docutils literal notranslate"><span class="pre">QScan</span></code></a> | <a class="reference internal" href="ml4gw.transforms.qtam.html#ml4gw.transforms.qtam.SingleQTAM" title="ml4gw.transforms.qtam.SingleQTAM"><code class="xref py py-class docutils literal notranslate"><span class="pre">SingleQTAM</span></code></a> | <a class="reference internal" href="ml4gw.transforms.qtam.html#ml4gw.transforms.qtam.QTAMScan" title="ml4gw.transforms.qtam.QTAMScan"><code class="xref py py-class docutils literal notranslate"><span class="pre">QTAMScan</span></code></a></span>) -- The transform that produced <code class="docutils literal notranslate"><span class="pre">spectrogram</span></code></p></li>
+<li><p><strong>ax</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Axes</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- Axis to plot on. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, a new figure and axis
+are created.</p></li>
+<li><p><strong>index</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">...</span></code>] | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- Index into the leading dimensions of <code class="docutils literal notranslate"><span class="pre">spectrogram</span></code>
+selecting the single spectrogram to plot. See
+<code class="docutils literal notranslate"><span class="pre">plot_spectrogram</span></code>.</p></li>
+<li><p><strong>q_index</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- For a scan, the index of the Q plane that produced
+<code class="docutils literal notranslate"><span class="pre">spectrogram</span></code>. Required for a <code class="docutils literal notranslate"><span class="pre">QTAMScan</span></code>, whose
+<code class="docutils literal notranslate"><span class="pre">forward</span></code> returns this index. A <code class="docutils literal notranslate"><span class="pre">QScan</span></code> doesn't
+report it, so it may be omitted only if every Q plane
+has the same frequency axis, which requires an explicit
+<code class="docutils literal notranslate"><span class="pre">frange</span></code> and <code class="docutils literal notranslate"><span class="pre">interpolation_method=&quot;spline&quot;</span></code>.</p></li>
+<li><p><strong>t0</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) -- Offset in seconds added to the times, e.g. to plot
+against GPS time or relative to an event</p></li>
+<li><p><strong>cmap</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) -- Colormap for the spectrogram</p></li>
+<li><p><strong>vmin</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- Lower limit of the color scale</p></li>
+<li><p><strong>vmax</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- Upper limit of the color scale</p></li>
+<li><p><strong>log_color</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) -- Whether to use a log-scaled color scale</p></li>
+<li><p><strong>colorbar</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) -- Whether to draw a colorbar</p></li>
+<li><p><strong>colorbar_label</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- Label for the colorbar. Defaults to &quot;Normalized energy&quot;
+for <code class="docutils literal notranslate"><span class="pre">SingleQTransform</span></code> and <code class="docutils literal notranslate"><span class="pre">QScan</span></code>, and &quot;Energy&quot;
+for <code class="docutils literal notranslate"><span class="pre">SingleQTAM</span></code> and <code class="docutils literal notranslate"><span class="pre">QTAMScan</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Axes</span></code></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The axis the spectrogram was drawn on</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ml4gw.plotting.timefrequency.plot_spectrogram">
+<span class="sig-prename descclassname"><span class="pre">ml4gw.plotting.timefrequency.</span></span><span class="sig-name descname"><span class="pre">plot_spectrogram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frequencies</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">times</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_freq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'viridis'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colorbar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colorbar_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.plotting.timefrequency.plot_spectrogram" title="Link to this definition"></a></dt>
+<dd><p>Plot a spectrogram whose frequency and time bin centers are known.</p>
+<p>Bins are drawn with <code class="docutils literal notranslate"><span class="pre">pcolormesh</span></code>, so frequencies need not be
+evenly spaced. For example, to plot the output of
+<code class="docutils literal notranslate"><span class="pre">MultiResolutionSpectrogram</span></code>, whose frequency bins evenly span
+0 Hz to the Nyquist frequency:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">spec</span> <span class="o">=</span> <span class="n">transform</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<span class="n">num_freqs</span><span class="p">,</span> <span class="n">num_times</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span>
+<span class="n">plot_spectrogram</span><span class="p">(</span>
+    <span class="n">spec</span><span class="p">,</span>
+    <span class="n">frequencies</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">sample_rate</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">num_freqs</span><span class="p">),</span>
+    <span class="n">times</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">kernel_length</span><span class="p">,</span> <span class="n">num_times</span><span class="p">),</span>
+    <span class="n">index</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="n">log_freq</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>spectrogram</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) -- Real or complex spectrogram with shape
+<code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">num_freqs,</span> <span class="pre">num_times)</span></code>. Complex values are
+plotted as energy, i.e. <code class="docutils literal notranslate"><span class="pre">abs(spectrogram)</span> <span class="pre">**</span> <span class="pre">2</span></code>.</p></li>
+<li><p><strong>frequencies</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) -- Center frequency in Hz of each of the <code class="docutils literal notranslate"><span class="pre">num_freqs</span></code> rows</p></li>
+<li><p><strong>times</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) -- Center time in seconds of each of the <code class="docutils literal notranslate"><span class="pre">num_times</span></code> columns</p></li>
+<li><p><strong>ax</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Axes</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- Axis to plot on. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, a new figure and axis
+are created.</p></li>
+<li><p><strong>index</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">...</span></code>] | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- Index into the leading dimensions of <code class="docutils literal notranslate"><span class="pre">spectrogram</span></code>
+selecting the single spectrogram to plot, e.g. <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code>
+for the second channel of the first batch element of a
+<code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">C,</span> <span class="pre">F,</span> <span class="pre">T)</span></code> tensor. May be omitted if every leading
+dimension has size 1.</p></li>
+<li><p><strong>log_freq</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) -- Whether to use a log-scaled frequency axis. Bin edges
+are then placed at the geometric midpoints between
+neighboring frequencies.</p></li>
+<li><p><strong>t0</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) -- Offset in seconds added to <code class="docutils literal notranslate"><span class="pre">times</span></code>, e.g. to plot
+against GPS time or relative to an event</p></li>
+<li><p><strong>cmap</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) -- Colormap for the spectrogram</p></li>
+<li><p><strong>vmin</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- Lower limit of the color scale</p></li>
+<li><p><strong>vmax</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- Upper limit of the color scale</p></li>
+<li><p><strong>log_color</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) -- Whether to use a log-scaled color scale</p></li>
+<li><p><strong>colorbar</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) -- Whether to draw a colorbar</p></li>
+<li><p><strong>colorbar_label</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- Label for the colorbar</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Axes</span></code></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The axis the spectrogram was drawn on</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ml4gw.plotting.spectral.html" class="btn btn-neutral float-left" title="ml4gw.plotting.spectral" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ml4gw.plotting.waveforms.html" class="btn btn-neutral float-right" title="ml4gw.plotting.waveforms" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Ethan Marx &lt;emarx@mit.edu&gt;, Will Benoit &lt;benoi090@umn.edu&gt;, Deep Chatterjee &lt;deep1018@mit.edu&gt;.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../usage.html">Example Usage</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_tutorial.html">Tutorial on the basics of <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_lfi_tutorial.html">Tutorial on distribution approximation and posterior estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_bursts_and_plotting.html">Burst waveforms, injection, and visualization with <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul class="current">
@@ -158,8 +159,28 @@ into one waveform, optionally rescaled to a target total hrss.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="ml4gw.waveforms.adhoc.multi.MultiWaveform.forward">
-<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">parameters</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.waveforms.adhoc.multi.MultiWaveform.forward" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hrss_tot</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">parameters</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.waveforms.adhoc.multi.MultiWaveform.forward" title="Link to this definition"></a></dt>
+<dd><p>Generate and sum the components of each waveform.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>hrss_tot</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></span>) -- Target hrss of each summed waveform, of shape
+<cite>(batch,)</cite> or <cite>(batch, n_components)</cite>, in which case
+its first column is used. Only used if <cite>norm</cite> is True</p></li>
+<li><p><strong>**parameters</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></span>) -- Parameters of the generator. Per-component parameters
+have shape <cite>(batch, n_components)</cite>, while those of
+shape <cite>(batch,)</cite> are shared by all of a waveform's
+components. Keys the generator does not accept
+(e.g. a component mask) are ignored. Components
+padded with nan are dropped from the sum.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tensors of cross and plus polarizations, each of
+shape <cite>(batch, time)</cite></p>
+</dd>
+</dl>
+</dd></dl>
 
 </dd></dl>
 

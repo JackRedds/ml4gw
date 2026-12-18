@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="python" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ml4gw.transforms.qtam &mdash; ml4gw  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=d048f138"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ml4gw.transforms.qtransform" href="ml4gw.transforms.qtransform.html" />
+    <link rel="prev" title="ml4gw.transforms.pearson" href="ml4gw.transforms.pearson.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ml4gw
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Example Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_tutorial.html">Tutorial on the basics of <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_lfi_tutorial.html">Tutorial on distribution approximation and posterior estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_bursts_and_plotting.html">Burst waveforms, injection, and visualization with <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="ml4gw.html">ml4gw</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.augmentations.html">ml4gw.augmentations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.constants.html">ml4gw.constants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.data.html">ml4gw.data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.dataloading.html">ml4gw.dataloading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.distributions.html">ml4gw.distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.gw.html">ml4gw.gw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.nn.html">ml4gw.nn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.plotting.html">ml4gw.plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.skymap.html">ml4gw.skymap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.spectral.html">ml4gw.spectral</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="ml4gw.transforms.html">ml4gw.transforms</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.decimator.html">ml4gw.transforms.decimator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.iirfilter.html">ml4gw.transforms.iirfilter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.integrator.html">ml4gw.transforms.integrator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.pearson.html">ml4gw.transforms.pearson</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">ml4gw.transforms.qtam</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ml4gw.transforms.qtam.QTAMScan"><code class="docutils literal notranslate"><span class="pre">QTAMScan</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ml4gw.transforms.qtam.SingleQTAM"><code class="docutils literal notranslate"><span class="pre">SingleQTAM</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ml4gw.transforms.qtam.get_center_frange"><code class="docutils literal notranslate"><span class="pre">get_center_frange()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ml4gw.transforms.qtam.get_geometric_freqs"><code class="docutils literal notranslate"><span class="pre">get_geometric_freqs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ml4gw.transforms.qtam.make_window"><code class="docutils literal notranslate"><span class="pre">make_window()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.qtransform.html">ml4gw.transforms.qtransform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.scaler.html">ml4gw.transforms.scaler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.snr_rescaler.html">ml4gw.transforms.snr_rescaler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.spectral.html">ml4gw.transforms.spectral</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.spectrogram.html">ml4gw.transforms.spectrogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.spline_interpolation.html">ml4gw.transforms.spline_interpolation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.transform.html">ml4gw.transforms.transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.waveforms.html">ml4gw.transforms.waveforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.whitening.html">ml4gw.transforms.whitening</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.types.html">ml4gw.types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml4gw.waveforms.html">ml4gw.waveforms</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ml4gw.utils.html">ml4gw.utils</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ml4gw</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="ml4gw.html">ml4gw</a></li>
+          <li class="breadcrumb-item"><a href="ml4gw.transforms.html">ml4gw.transforms</a></li>
+      <li class="breadcrumb-item active">ml4gw.transforms.qtam</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/ml4gw.transforms.qtam.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-ml4gw.transforms.qtam">
+<span id="ml4gw-transforms-qtam"></span><h1>ml4gw.transforms.qtam<a class="headerlink" href="#module-ml4gw.transforms.qtam" title="Link to this heading"></a></h1>
+<p>Invertible Q-transform based on the Q-Transform Amplitude Modulation
+(QTAM) of L. Asprea, <a class="reference external" href="https://github.com/dottormale/Qtransform_torch">https://github.com/dottormale/Qtransform_torch</a>
+(GPL-3.0). The tiling and normalization conventions follow GWpy's
+Q-transform (see <code class="docutils literal notranslate"><span class="pre">ml4gw.transforms.qtransform</span></code>), but here each row
+of tiles is a set of complex coefficients that, taken together, can be
+inverted back into the original time series.</p>
+<p>Each frequency row is computed by windowing the one-sided spectrum of
+the input around an integer FFT bin, shifting that band down to
+baseband, and taking an inverse FFT of an arbitrary length
+<code class="docutils literal notranslate"><span class="pre">num_time</span></code>. As long as <code class="docutils literal notranslate"><span class="pre">num_time</span></code> is at least as large as each
+window's support, no information is lost and the original time series
+can be recovered exactly (up to frequencies not covered by any window)
+via a weighted least-squares combination of all rows.</p>
+<p class="rubric">Functions</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ml4gw.transforms.qtam.get_center_frange" title="ml4gw.transforms.qtam.get_center_frange"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_center_frange</span></code></a>(q, duration, sample_rate, ...)</p></td>
+<td><p>Range of tile center frequencies for a given analysis band.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ml4gw.transforms.qtam.get_geometric_freqs" title="ml4gw.transforms.qtam.get_geometric_freqs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_geometric_freqs</span></code></a>(q, fmin, fmax[, num_freq])</p></td>
+<td><p>Geometrically spaced tile center frequencies spanning <code class="docutils literal notranslate"><span class="pre">[fmin,</span> <span class="pre">fmax]</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ml4gw.transforms.qtam.make_window" title="ml4gw.transforms.qtam.make_window"><code class="xref py py-obj docutils literal notranslate"><span class="pre">make_window</span></code></a>(window, size[, tau, beta])</p></td>
+<td><p>Build a frequency-domain window of length <code class="docutils literal notranslate"><span class="pre">size</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ml4gw.transforms.qtam.QTAMScan" title="ml4gw.transforms.qtam.QTAMScan"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QTAMScan</span></code></a>(duration, sample_rate[, qrange, ...])</p></td>
+<td><p>Compute <code class="docutils literal notranslate"><span class="pre">SingleQTAM</span></code> transforms for a range of Q values and return the one containing the highest-energy tile.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ml4gw.transforms.qtam.SingleQTAM" title="ml4gw.transforms.qtam.SingleQTAM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SingleQTAM</span></code></a>(duration, sample_rate[, q, ...])</p></td>
+<td><p>Compute an invertible Q-transform, using the QTAM approach, for a single Q value on a batch of multi-channel time series.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="ml4gw.transforms.qtam.QTAMScan">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ml4gw.transforms.qtam.</span></span><span class="sig-name descname"><span class="pre">QTAMScan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">duration</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qrange</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frange</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mismatch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.transforms.qtam.QTAMScan" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></p>
+<p>Compute <code class="docutils literal notranslate"><span class="pre">SingleQTAM</span></code> transforms for a range of Q values and
+return the one containing the highest-energy tile.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>duration</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) -- Length of the time series data in seconds</p></li>
+<li><p><strong>sample_rate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) -- Sample rate of the data in Hz</p></li>
+<li><p><strong>qrange</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>] | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- The lower and upper values of Q to consider. The values
+actually used are log-spaced according to <code class="docutils literal notranslate"><span class="pre">mismatch</span></code>,
+as in <code class="docutils literal notranslate"><span class="pre">ml4gw.transforms.QScan</span></code>.</p></li>
+<li><p><strong>frange</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>] | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- The analysis band passed to each <code class="docutils literal notranslate"><span class="pre">SingleQTAM</span></code></p></li>
+<li><p><strong>mismatch</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) -- The maximum fractional mismatch between neighboring Q planes</p></li>
+<li><p><strong>**kwargs</strong> -- Additional arguments passed to each <code class="docutils literal notranslate"><span class="pre">SingleQTAM</span></code></p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ml4gw.transforms.qtam.QTAMScan.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fsearch_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">demodulate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.transforms.qtam.QTAMScan.forward" title="Link to this definition"></a></dt>
+<dd><p>Compute the transform for every Q value and return the one
+with the highest-energy tile, searched across the whole batch.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"> <span class="pre">time']</span></code></span>) -- Time series with <code class="docutils literal notranslate"><span class="pre">duration</span> <span class="pre">*</span> <span class="pre">sample_rate</span></code> samples
+along the last dimension</p></li>
+<li><p><strong>fsearch_range</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>] | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- The lower and upper frequency values within which to
+search for the maximum energy</p></li>
+<li><p><strong>num_time</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- Number of time bins in each row. See
+<code class="docutils literal notranslate"><span class="pre">SingleQTAM.forward</span></code>.</p></li>
+<li><p><strong>demodulate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) -- See <code class="docutils literal notranslate"><span class="pre">SingleQTAM.forward</span></code></p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code>[<code class="xref py py-class docutils literal notranslate"> <span class="pre">nfreq</span> <span class="pre">num_time']</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>]</span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The complex coefficients for the selected Q value, and the
+index of that Q value in <code class="docutils literal notranslate"><span class="pre">qs</span></code> and <code class="docutils literal notranslate"><span class="pre">transforms</span></code>. Use
+<code class="docutils literal notranslate"><span class="pre">inverse</span></code> with that index to reconstruct the data.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ml4gw.transforms.qtam.QTAMScan.inverse">
+<span class="sig-name descname"><span class="pre">inverse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">idx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">demodulated</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.transforms.qtam.QTAMScan.inverse" title="Link to this definition"></a></dt>
+<dd><p>Invert coefficients produced by the Q plane at index <code class="docutils literal notranslate"><span class="pre">idx</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"> <span class="pre">time']</span></code></span></p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>Z</strong> (<em>Complex</em><em>[</em><em>Tensor</em><em>, </em><em>'</em><em>...</em><em> nfreq num_time'</em><em>]</em>)</p></li>
+<li><p><strong>idx</strong> (<em>int</em>)</p></li>
+<li><p><strong>demodulated</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ml4gw.transforms.qtam.SingleQTAM">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ml4gw.transforms.qtam.</span></span><span class="sig-name descname"><span class="pre">SingleQTAM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">duration</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frange</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_freq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'bisquare'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8.6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_window_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extend_to_dc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.transforms.qtam.SingleQTAM" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></p>
+<p>Compute an invertible Q-transform, using the QTAM approach, for a
+single Q value on a batch of multi-channel time series.</p>
+<p>The output is complex-valued with shape <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">num_freq,</span> <span class="pre">num_time)</span></code>:
+one row per tile center frequency, given by the <code class="docutils literal notranslate"><span class="pre">freqs</span></code> attribute.
+Use <code class="docutils literal notranslate"><span class="pre">.abs()</span> <span class="pre">**</span> <span class="pre">2</span></code> for the energy spectrogram, or pass the complex
+output to <code class="docutils literal notranslate"><span class="pre">inverse</span></code> to recover the time series.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>duration</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) -- Length of the time series data in seconds</p></li>
+<li><p><strong>sample_rate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) -- Sample rate of the data in Hz</p></li>
+<li><p><strong>q</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) -- The Q value to use for the transform</p></li>
+<li><p><strong>frange</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>] | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- The lower and upper limits of the analysis band in Hz.
+Every window is restricted to this band, except that the
+lowest window is extended to DC if <code class="docutils literal notranslate"><span class="pre">extend_to_dc</span></code> is
+<code class="docutils literal notranslate"><span class="pre">True</span></code>. A lower limit of 0 and an upper limit of
+<code class="docutils literal notranslate"><span class="pre">inf</span></code> (the defaults) cover the full spectrum, with
+tile centers chosen by <code class="docutils literal notranslate"><span class="pre">get_center_frange</span></code>.</p></li>
+<li><p><strong>num_freq</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- Number of geometrically spaced tile frequencies. If
+<code class="docutils literal notranslate"><span class="pre">None</span></code>, the smallest number which guarantees overlap
+between neighboring windows is used.</p></li>
+<li><p><strong>window</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></span>) -- The window shape used for each tile. See <code class="docutils literal notranslate"><span class="pre">make_window</span></code>.</p></li>
+<li><p><strong>tau</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) -- Taper fraction for the <code class="docutils literal notranslate"><span class="pre">&quot;tukey&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;planck-taper&quot;</span></code>
+windows</p></li>
+<li><p><strong>beta</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) -- Shape parameter for the <code class="docutils literal notranslate"><span class="pre">&quot;kaiser&quot;</span></code> window</p></li>
+<li><p><strong>max_window_size</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- Optional cap on the number of FFT bins in each window. By
+default each window has <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">floor(f</span> <span class="pre">*</span> <span class="pre">duration</span> <span class="pre">/</span> <span class="pre">q')</span> <span class="pre">+</span> <span class="pre">1</span></code>
+bins, where <code class="docutils literal notranslate"><span class="pre">q'</span> <span class="pre">=</span> <span class="pre">q</span> <span class="pre">/</span> <span class="pre">sqrt(11)</span></code>, so capping the size
+limits the required <code class="docutils literal notranslate"><span class="pre">num_time</span></code> for lossless output at the
+cost of a non-constant Q at high frequencies. Pass
+<code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> to use the smallest cap that keeps neighboring
+windows overlapping and lets the highest window reach the
+top of the analysis band.</p></li>
+<li><p><strong>extend_to_dc</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) -- If <code class="docutils literal notranslate"><span class="pre">True</span></code>, extend the lowest window down to 0 Hz so that
+low frequencies are not lost on inversion</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ml4gw.transforms.qtam.SingleQTAM.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">demodulate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.transforms.qtam.SingleQTAM.forward" title="Link to this definition"></a></dt>
+<dd><p>Compute the complex Q-transform coefficients.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"> <span class="pre">time']</span></code></span>) -- Time series with <code class="docutils literal notranslate"><span class="pre">duration</span> <span class="pre">*</span> <span class="pre">sample_rate</span></code> samples
+along the last dimension. Any leading dimensions, e.g.
+<code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">C)</span></code>, are preserved.</p></li>
+<li><p><strong>num_time</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- Number of time bins in each row. Defaults to
+<code class="docutils literal notranslate"><span class="pre">duration</span> <span class="pre">*</span> <span class="pre">sample_rate</span> <span class="pre">//</span> <span class="pre">2</span> <span class="pre">+</span> <span class="pre">1</span></code>. If it is smaller
+than a window's support, the outer part of that window's
+band is dropped and inversion will be lossy at those
+frequencies.</p></li>
+<li><p><strong>demodulate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) -- If <code class="docutils literal notranslate"><span class="pre">True</span></code>, return each row at baseband, i.e. its
+complex envelope. If <code class="docutils literal notranslate"><span class="pre">False</span></code>, shift each row back to
+its center frequency, which changes only the phase.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"> <span class="pre">nfreq</span> <span class="pre">num_time']</span></code></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Complex tensor of shape <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">num_freq,</span> <span class="pre">num_time)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ml4gw.transforms.qtam.SingleQTAM.get_max_energy">
+<span class="sig-name descname"><span class="pre">get_max_energy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fsearch_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.transforms.qtam.SingleQTAM.get_max_energy" title="Link to this definition"></a></dt>
+<dd><p>Maximum tile energy in <code class="docutils literal notranslate"><span class="pre">Z</span></code>, optionally restricted to the rows
+whose frequency lies within <code class="docutils literal notranslate"><span class="pre">fsearch_range</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></span></p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>Z</strong> (<em>Complex</em><em>[</em><em>Tensor</em><em>, </em><em>'</em><em>...</em><em> nfreq num_time'</em><em>]</em>)</p></li>
+<li><p><strong>fsearch_range</strong> (<em>list</em><em>[</em><em>float</em><em>] </em><em>| </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ml4gw.transforms.qtam.SingleQTAM.inverse">
+<span class="sig-name descname"><span class="pre">inverse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">demodulated</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.transforms.qtam.SingleQTAM.inverse" title="Link to this definition"></a></dt>
+<dd><p>Reconstruct the time series from complex Q-transform
+coefficients, as returned by <code class="docutils literal notranslate"><span class="pre">forward</span></code>. The coefficients may
+have been modified, e.g. by masking tiles to denoise the data.
+The spectrum at each frequency is a least-squares combination
+of every row whose window covers that frequency.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Z</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"> <span class="pre">nfreq</span> <span class="pre">num_time']</span></code></span>) -- Complex tensor of shape <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">num_freq,</span> <span class="pre">num_time)</span></code></p></li>
+<li><p><strong>demodulated</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) -- Whether <code class="docutils literal notranslate"><span class="pre">Z</span></code> was computed with <code class="docutils literal notranslate"><span class="pre">demodulate=True</span></code></p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"> <span class="pre">time']</span></code></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Time series of shape <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">duration</span> <span class="pre">*</span> <span class="pre">sample_rate)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ml4gw.transforms.qtam.get_center_frange">
+<span class="sig-prename descclassname"><span class="pre">ml4gw.transforms.qtam.</span></span><span class="sig-name descname"><span class="pre">get_center_frange</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frange</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.transforms.qtam.get_center_frange" title="Link to this definition"></a></dt>
+<dd><p>Range of tile center frequencies for a given analysis band.
+A lower limit of 0 is replaced with <code class="docutils literal notranslate"><span class="pre">q'</span> <span class="pre">/</span> <span class="pre">duration</span></code>, the
+lowest frequency whose window spans more than one FFT bin.
+An infinite upper limit is replaced with the highest center
+frequency whose window's upper edge does not exceed Nyquist.
+Here <code class="docutils literal notranslate"><span class="pre">q'</span> <span class="pre">=</span> <span class="pre">q</span> <span class="pre">/</span> <span class="pre">sqrt(11)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span></p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>q</strong> (<em>float</em>)</p></li>
+<li><p><strong>duration</strong> (<em>float</em>)</p></li>
+<li><p><strong>sample_rate</strong> (<em>float</em>)</p></li>
+<li><p><strong>frange</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ml4gw.transforms.qtam.get_geometric_freqs">
+<span class="sig-prename descclassname"><span class="pre">ml4gw.transforms.qtam.</span></span><span class="sig-name descname"><span class="pre">get_geometric_freqs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_freq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.transforms.qtam.get_geometric_freqs" title="Link to this definition"></a></dt>
+<dd><p>Geometrically spaced tile center frequencies spanning
+<code class="docutils literal notranslate"><span class="pre">[fmin,</span> <span class="pre">fmax]</span></code>. If <code class="docutils literal notranslate"><span class="pre">num_freq</span></code> is not given, the grid uses
+<code class="docutils literal notranslate"><span class="pre">ceil(q</span> <span class="pre">*</span> <span class="pre">ln</span> <span class="pre">2)</span></code> frequencies per octave. That is the minimum
+density at which neighboring windows, each with bandwidth of
+roughly <code class="docutils literal notranslate"><span class="pre">f</span> <span class="pre">/</span> <span class="pre">q</span></code>, overlap.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'nfreq']</span></code></span></p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>q</strong> (<em>float</em>)</p></li>
+<li><p><strong>fmin</strong> (<em>float</em>)</p></li>
+<li><p><strong>fmax</strong> (<em>float</em>)</p></li>
+<li><p><strong>num_freq</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ml4gw.transforms.qtam.make_window">
+<span class="sig-prename descclassname"><span class="pre">ml4gw.transforms.qtam.</span></span><span class="sig-name descname"><span class="pre">make_window</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">window</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8.6</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.transforms.qtam.make_window" title="Link to this definition"></a></dt>
+<dd><p>Build a frequency-domain window of length <code class="docutils literal notranslate"><span class="pre">size</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>window</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></span>) -- One of <code class="docutils literal notranslate"><span class="pre">&quot;bisquare&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;hann&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;tukey&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;planck-taper&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;kaiser&quot;</span></code>, or a 1D tensor
+giving a custom window shape, which will be linearly
+interpolated to <code class="docutils literal notranslate"><span class="pre">size</span></code> samples.</p></li>
+<li><p><strong>size</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) -- Number of samples in the window</p></li>
+<li><p><strong>tau</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) -- Taper fraction for the <code class="docutils literal notranslate"><span class="pre">&quot;tukey&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;planck-taper&quot;</span></code>
+windows</p></li>
+<li><p><strong>beta</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) -- Shape parameter for the <code class="docutils literal notranslate"><span class="pre">&quot;kaiser&quot;</span></code> window</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'size']</span></code></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The window as a float64 tensor</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ml4gw.transforms.pearson.html" class="btn btn-neutral float-left" title="ml4gw.transforms.pearson" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ml4gw.transforms.qtransform.html" class="btn btn-neutral float-right" title="ml4gw.transforms.qtransform" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Ethan Marx &lt;emarx@mit.edu&gt;, Will Benoit &lt;benoi090@umn.edu&gt;, Deep Chatterjee &lt;deep1018@mit.edu&gt;.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

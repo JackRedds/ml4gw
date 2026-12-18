@@ -4,6 +4,12 @@ ml4gw.waveforms.adhoc.morlet\_gabor
 .. automodule:: ml4gw.waveforms.adhoc.morlet_gabor
 
    
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      morlet_gabor_hrss
+   
    .. rubric:: Classes
 
    .. autosummary::

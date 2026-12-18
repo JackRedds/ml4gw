@@ -1,0 +1,21 @@
+ml4gw.transforms.qtam
+=====================
+
+.. automodule:: ml4gw.transforms.qtam
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      get_center_frange
+      get_geometric_freqs
+      make_window
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      QTAMScan
+      SingleQTAM
+   

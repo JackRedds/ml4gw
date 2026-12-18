@@ -53,6 +53,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../usage.html">Example Usage</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_tutorial.html">Tutorial on the basics of <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_lfi_tutorial.html">Tutorial on distribution approximation and posterior estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_bursts_and_plotting.html">Burst waveforms, injection, and visualization with <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul class="current">
@@ -64,6 +65,14 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#ml4gw.augmentations.SignalReverser"><code class="docutils literal notranslate"><span class="pre">SignalReverser</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#ml4gw.augmentations.SignalReverser.forward"><code class="docutils literal notranslate"><span class="pre">SignalReverser.forward()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#ml4gw.augmentations.TimeAndPhaseShifter"><code class="docutils literal notranslate"><span class="pre">TimeAndPhaseShifter</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ml4gw.augmentations.TimeAndPhaseShifter.forward"><code class="docutils literal notranslate"><span class="pre">TimeAndPhaseShifter.forward()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#ml4gw.augmentations.TimeTranslator"><code class="docutils literal notranslate"><span class="pre">TimeTranslator</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ml4gw.augmentations.TimeTranslator.forward"><code class="docutils literal notranslate"><span class="pre">TimeTranslator.forward()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -123,6 +132,12 @@ for augmenting timeseries data during training</p>
 <tr class="row-even"><td><p><a class="reference internal" href="#ml4gw.augmentations.SignalReverser" title="ml4gw.augmentations.SignalReverser"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SignalReverser</span></code></a>([prob])</p></td>
 <td><p>Takes a tensor of timeseries of arbitrary dimension and randomly reverses i.e., <span class="math notranslate nohighlight">\(h(t) \rightarrow h(-t)\)</span>.</p></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ml4gw.augmentations.TimeAndPhaseShifter" title="ml4gw.augmentations.TimeAndPhaseShifter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TimeAndPhaseShifter</span></code></a>([time_jitter])</p></td>
+<td><p>Randomly shifts frequency-domain waveforms in time and phase, computing</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ml4gw.augmentations.TimeTranslator" title="ml4gw.augmentations.TimeTranslator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TimeTranslator</span></code></a>(jitter, sample_rate)</p></td>
+<td><p>Randomly shifts each batch element of a set of time-domain waveforms by up to <code class="docutils literal notranslate"><span class="pre">jitter</span></code> seconds in either direction.</p></td>
+</tr>
 </tbody>
 </table>
 <dl class="py class">
@@ -173,6 +188,73 @@ each timeseries with probability <code class="docutils literal notranslate"><spa
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
 <dd class="field-even"><p><strong>X</strong> (<em>Float</em><em>[</em><em>Tensor</em><em>, </em><em>'*batch time'</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ml4gw.augmentations.TimeAndPhaseShifter">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ml4gw.augmentations.</span></span><span class="sig-name descname"><span class="pre">TimeAndPhaseShifter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_jitter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.augmentations.TimeAndPhaseShifter" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></p>
+<p>Randomly shifts frequency-domain waveforms in time and phase,
+computing</p>
+<div class="math notranslate nohighlight">
+\[h(f) \rightarrow \exp(2 \pi i f t_c) \exp(2 i \phi_c) h(f)\]</div>
+<p>with <span class="math notranslate nohighlight">\(t_c\)</span> sampled uniformly from <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">time_jitter]</span></code>
+and <span class="math notranslate nohighlight">\(\phi_c\)</span> uniformly from <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">2</span> <span class="pre">pi]</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_jitter</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) -- The maximum time shift in seconds</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ml4gw.augmentations.TimeAndPhaseShifter.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">waveforms</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frequency</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.augmentations.TimeAndPhaseShifter.forward" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>waveforms</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch</span> <span class="pre">polarization</span> <span class="pre">frequency']</span></code></span>) -- Complex frequency-domain waveforms</p></li>
+<li><p><strong>frequency</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'frequency']</span></code></span>) -- The frequencies at which <code class="docutils literal notranslate"><span class="pre">waveforms</span></code> are evaluated,
+on the same device as <code class="docutils literal notranslate"><span class="pre">waveforms</span></code></p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch</span> <span class="pre">polarization</span> <span class="pre">frequency']</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ml4gw.augmentations.TimeTranslator">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ml4gw.augmentations.</span></span><span class="sig-name descname"><span class="pre">TimeTranslator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">jitter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_rate</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.augmentations.TimeTranslator" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></p>
+<p>Randomly shifts each batch element of a set of time-domain
+waveforms by up to <code class="docutils literal notranslate"><span class="pre">jitter</span></code> seconds in either direction.
+All channels of a batch element are shifted by the same amount,
+and samples shifted in from outside the window are zero.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>jitter</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) -- The maximum magnitude of the shift in seconds. Each
+batch element is shifted by an amount sampled uniformly
+from <code class="docutils literal notranslate"><span class="pre">[-jitter,</span> <span class="pre">jitter]</span></code></p></li>
+<li><p><strong>sample_rate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) -- The rate at which the waveforms are sampled in Hz</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ml4gw.augmentations.TimeTranslator.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">waveforms</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.augmentations.TimeTranslator.forward" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch</span> <span class="pre">channel</span> <span class="pre">time']</span></code></span></p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>waveforms</strong> (<em>Float</em><em>[</em><em>Tensor</em><em>, </em><em>'batch channel time'</em><em>]</em>)</p>
 </dd>
 </dl>
 </dd></dl>

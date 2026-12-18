@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../usage.html">Example Usage</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_tutorial.html">Tutorial on the basics of <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_lfi_tutorial.html">Tutorial on distribution approximation and posterior estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_bursts_and_plotting.html">Burst waveforms, injection, and visualization with <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul class="current">
@@ -118,6 +119,14 @@
              
   <section id="module-ml4gw.waveforms.adhoc.morlet_gabor">
 <span id="ml4gw-waveforms-adhoc-morlet-gabor"></span><h1>ml4gw.waveforms.adhoc.morlet_gabor<a class="headerlink" href="#module-ml4gw.waveforms.adhoc.morlet_gabor" title="Link to this heading"></a></h1>
+<p class="rubric">Functions</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ml4gw.waveforms.adhoc.morlet_gabor.morlet_gabor_hrss" title="ml4gw.waveforms.adhoc.morlet_gabor.morlet_gabor_hrss"><code class="xref py py-obj docutils literal notranslate"><span class="pre">morlet_gabor_hrss</span></code></a>(amplitude, quality, ...)</p></td>
+<td><p>Analytic hrss of a <cite>MorletGabor</cite> wavelet, from Parseval's theorem applied to its frequency-domain form: :rtype: <span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch']</span></code></span></p></td>
+</tr>
+</tbody>
+</table>
 <p class="rubric">Classes</p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
@@ -151,8 +160,9 @@ h_cross = epsilon * 1j * Psi</p>
 <p>and transformed to the time domain with HyperWave's <cite>infft</cite>
 normalisation (<cite>irfft(...) * sample_rate</cite>), so that in the time
 domain <cite>h_plus ~ A exp(-(t-t0)^2 / tau^2) cos(2 pi f0 (t-t0) + phi0)</cite>.</p>
-<p>Unlike HyperWave, where <cite>t0</cite> is measured from the start of the
-segment, <cite>t0</cite> here is the offset from the center of the time window.</p>
+<p>Here <cite>t0</cite> is passed to <cite>forward</cite> as <cite>shifts</cite>. Unlike HyperWave,
+where <cite>t0</cite> is measured from the start of the segment, it is the
+offset from the center of the time window.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -168,21 +178,26 @@ segment, <cite>t0</cite> here is the offset from the center of the time window.<
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>quality</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch']</span></code></span>) -- Quality factor of the wavelet; sets
-<cite>tau = quality / (2 pi frequency)</cite></p></li>
+<li><p><strong>quality</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch']</span></code></span>) -- Quality factor of the wavelet; sets the envelope
+width <cite>tau = quality / (2 pi frequency)</cite></p></li>
 <li><p><strong>frequency</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch']</span></code></span>) -- Central frequency of the wavelet in Hz</p></li>
-<li><p><strong>amplitude</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch']</span></code></span>) -- Strain amplitude of the wavelet</p></li>
-<li><p><strong>phase</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch']</span></code></span>) -- Phase of the wavelet</p></li>
-<li><p><strong>t0</strong> -- Central time of the wavelet in seconds,
-relative to the center of the buffer</p></li>
-<li><p><strong>ellipticity</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch']</span></code></span>) -- Ellipticity of the signal in [-1, 1]. Sets
-<cite>h_cross = ellipticity * 1j * h_plus</cite>
-in the frequency domain.</p></li>
-<li><p><strong>shifts</strong> (<em>Float</em><em>[</em><em>Tensor</em><em>, </em><em>'batch'</em><em>]</em>)</p></li>
+<li><p><strong>amplitude</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch']</span></code></span>) -- Peak strain amplitude <cite>A</cite> of the plus polarization</p></li>
+<li><p><strong>phase</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch']</span></code></span>) -- Phase <cite>phi0</cite> of the wavelet at its center, in rad</p></li>
+<li><p><strong>shifts</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch']</span></code></span>) -- Central time <cite>t0</cite> of the wavelet in seconds,
+measured from the center of the time window.
+Positive values move the wavelet later in time.</p></li>
+<li><p><strong>ellipticity</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch']</span></code></span>) -- Ellipticity <cite>epsilon</cite> of the signal in [-1, 1].
+Sets <cite>h_cross = epsilon * 1j * h_plus</cite> in the
+frequency domain, i.e. a cross polarization 90
+degrees out of phase with the plus polarization.
+<cite>0</cite> is linearly polarized, <cite>+/-1</cite> circularly
+polarized.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Tensors of cross and plus polarizations</p>
+<dd class="field-even"><p>Tensors of cross and plus polarizations, each of
+shape <cite>(batch, int(round(sample_rate * duration)))</cite>
+and with the dtype of <cite>frequency</cite></p>
 </dd>
 </dl>
 </dd></dl>
@@ -209,6 +224,42 @@ in the continuous-FT convention. See <cite>forward</cite> for arguments.</p>
 </dl>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ml4gw.waveforms.adhoc.morlet_gabor.morlet_gabor_hrss">
+<span class="sig-prename descclassname"><span class="pre">ml4gw.waveforms.adhoc.morlet_gabor.</span></span><span class="sig-name descname"><span class="pre">morlet_gabor_hrss</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">amplitude</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quality</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frequency</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ellipticity</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.waveforms.adhoc.morlet_gabor.morlet_gabor_hrss" title="Link to this definition"></a></dt>
+<dd><p>Analytic hrss of a <cite>MorletGabor</cite> wavelet, from Parseval's
+theorem applied to its frequency-domain form:
+:rtype: <span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch']</span></code></span></p>
+<blockquote>
+<div><dl class="simple">
+<dt>hrss^2 = (1 + ellipticity^2) amplitude^2 tau sqrt(pi / 2) / 2</dt><dd><ul class="simple">
+<li><p>(1 + exp(-quality^2 / 2) cos(2 phase))</p></li>
+</ul>
+</dd>
+</dl>
+</div></blockquote>
+<p>with <cite>tau = quality / (2 pi frequency)</cite>. This neglects truncation
+of the wavelet by the finite time window. Unlike sine-Gaussians,
+the wavelet's amplitude is not its hrss, so wavelets with equal
+amplitude can carry very different energy. Inputs broadcast
+against each other. Wavelets with zero quality and frequency,
+e.g. padding, give an hrss of zero rather than nan</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>amplitude</strong> (<em>Float</em><em>[</em><em>Tensor</em><em>, </em><em>'batch'</em><em>]</em>)</p></li>
+<li><p><strong>quality</strong> (<em>Float</em><em>[</em><em>Tensor</em><em>, </em><em>'batch'</em><em>]</em>)</p></li>
+<li><p><strong>frequency</strong> (<em>Float</em><em>[</em><em>Tensor</em><em>, </em><em>'batch'</em><em>]</em>)</p></li>
+<li><p><strong>phase</strong> (<em>Float</em><em>[</em><em>Tensor</em><em>, </em><em>'batch'</em><em>]</em>)</p></li>
+<li><p><strong>ellipticity</strong> (<em>Float</em><em>[</em><em>Tensor</em><em>, </em><em>'batch'</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Float</em>[Tensor, 'batch']</p>
+</dd>
+</dl>
 </dd></dl>
 
 </section>

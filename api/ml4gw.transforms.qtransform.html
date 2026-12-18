@@ -23,7 +23,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="ml4gw.transforms.scaler" href="ml4gw.transforms.scaler.html" />
-    <link rel="prev" title="ml4gw.transforms.pearson" href="ml4gw.transforms.pearson.html" /> 
+    <link rel="prev" title="ml4gw.transforms.qtam" href="ml4gw.transforms.qtam.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../usage.html">Example Usage</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_tutorial.html">Tutorial on the basics of <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_lfi_tutorial.html">Tutorial on distribution approximation and posterior estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_bursts_and_plotting.html">Burst waveforms, injection, and visualization with <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul class="current">
@@ -70,10 +71,12 @@
 <li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.iirfilter.html">ml4gw.transforms.iirfilter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.integrator.html">ml4gw.transforms.integrator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.pearson.html">ml4gw.transforms.pearson</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.qtam.html">ml4gw.transforms.qtam</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">ml4gw.transforms.qtransform</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#ml4gw.transforms.qtransform.QScan"><code class="docutils literal notranslate"><span class="pre">QScan</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#ml4gw.transforms.qtransform.QTile"><code class="docutils literal notranslate"><span class="pre">QTile</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#ml4gw.transforms.qtransform.SingleQTransform"><code class="docutils literal notranslate"><span class="pre">SingleQTransform</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ml4gw.transforms.qtransform.get_qs"><code class="docutils literal notranslate"><span class="pre">get_qs()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="ml4gw.transforms.scaler.html">ml4gw.transforms.scaler</a></li>
@@ -121,6 +124,14 @@
              
   <section id="module-ml4gw.transforms.qtransform">
 <span id="ml4gw-transforms-qtransform"></span><h1>ml4gw.transforms.qtransform<a class="headerlink" href="#module-ml4gw.transforms.qtransform" title="Link to this heading"></a></h1>
+<p class="rubric">Functions</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ml4gw.transforms.qtransform.get_qs" title="ml4gw.transforms.qtransform.get_qs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_qs</span></code></a>(qrange, mismatch)</p></td>
+<td><p>Determine the log-spaced values of Q to use for a set of Q-transforms spanning <code class="docutils literal notranslate"><span class="pre">qrange</span></code> such that the fractional mismatch between neighboring Q planes is at most <code class="docutils literal notranslate"><span class="pre">mismatch</span></code></p></td>
+</tr>
+</tbody>
+</table>
 <p class="rubric">Classes</p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
@@ -408,13 +419,32 @@ energy value is sought.</p>
 
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="ml4gw.transforms.qtransform.get_qs">
+<span class="sig-prename descclassname"><span class="pre">ml4gw.transforms.qtransform.</span></span><span class="sig-name descname"><span class="pre">get_qs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">qrange</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mismatch</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.transforms.qtransform.get_qs" title="Link to this definition"></a></dt>
+<dd><p>Determine the log-spaced values of Q to use for a set of
+Q-transforms spanning <code class="docutils literal notranslate"><span class="pre">qrange</span></code> such that the fractional
+mismatch between neighboring Q planes is at most <code class="docutils literal notranslate"><span class="pre">mismatch</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span></p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>qrange</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>)</p></li>
+<li><p><strong>mismatch</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="ml4gw.transforms.pearson.html" class="btn btn-neutral float-left" title="ml4gw.transforms.pearson" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ml4gw.transforms.qtam.html" class="btn btn-neutral float-left" title="ml4gw.transforms.qtam" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="ml4gw.transforms.scaler.html" class="btn btn-neutral float-right" title="ml4gw.transforms.scaler" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

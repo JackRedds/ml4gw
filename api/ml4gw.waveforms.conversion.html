@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../usage.html">Example Usage</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_tutorial.html">Tutorial on the basics of <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_lfi_tutorial.html">Tutorial on distribution approximation and posterior estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_bursts_and_plotting.html">Burst waveforms, injection, and visualization with <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul class="current">
@@ -73,8 +74,10 @@
 <li class="toctree-l3 current"><a class="current reference internal" href="#">ml4gw.waveforms.conversion</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#ml4gw.waveforms.conversion.XLALSimInspiralLN"><code class="docutils literal notranslate"><span class="pre">XLALSimInspiralLN()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#ml4gw.waveforms.conversion.XLALSimInspiralL_2PN"><code class="docutils literal notranslate"><span class="pre">XLALSimInspiralL_2PN()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ml4gw.waveforms.conversion.aligned_to_lalsimulation_parameters"><code class="docutils literal notranslate"><span class="pre">aligned_to_lalsimulation_parameters()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#ml4gw.waveforms.conversion.bilby_spins_to_lalsim"><code class="docutils literal notranslate"><span class="pre">bilby_spins_to_lalsim()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#ml4gw.waveforms.conversion.chirp_mass_and_mass_ratio_to_components"><code class="docutils literal notranslate"><span class="pre">chirp_mass_and_mass_ratio_to_components()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ml4gw.waveforms.conversion.precessing_to_lalsimulation_parameters"><code class="docutils literal notranslate"><span class="pre">precessing_to_lalsimulation_parameters()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#ml4gw.waveforms.conversion.rotate_y"><code class="docutils literal notranslate"><span class="pre">rotate_y()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#ml4gw.waveforms.conversion.rotate_z"><code class="docutils literal notranslate"><span class="pre">rotate_z()</span></code></a></li>
 </ul>
@@ -124,11 +127,17 @@
 <tr class="row-even"><td><p><a class="reference internal" href="#ml4gw.waveforms.conversion.XLALSimInspiralL_2PN" title="ml4gw.waveforms.conversion.XLALSimInspiralL_2PN"><code class="xref py py-obj docutils literal notranslate"><span class="pre">XLALSimInspiralL_2PN</span></code></a>(eta)</p></td>
 <td><p>See <a class="reference external" href="https://git.ligo.org/lscsoft/lalsuite/-/blob/master/lalsimulation/lib/LALSimInspiralPNCoefficients.c#L2181">https://git.ligo.org/lscsoft/lalsuite/-/blob/master/lalsimulation/lib/LALSimInspiralPNCoefficients.c#L2181</a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#ml4gw.waveforms.conversion.bilby_spins_to_lalsim" title="ml4gw.waveforms.conversion.bilby_spins_to_lalsim"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bilby_spins_to_lalsim</span></code></a>(theta_jn, phi_jl, ...)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ml4gw.waveforms.conversion.aligned_to_lalsimulation_parameters" title="ml4gw.waveforms.conversion.aligned_to_lalsimulation_parameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">aligned_to_lalsimulation_parameters</span></code></a>(parameters)</p></td>
+<td><p>Add the component masses and lalsimulation spin parameters needed by aligned-spin waveform approximants to a dictionary of parameters.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ml4gw.waveforms.conversion.bilby_spins_to_lalsim" title="ml4gw.waveforms.conversion.bilby_spins_to_lalsim"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bilby_spins_to_lalsim</span></code></a>(theta_jn, phi_jl, ...)</p></td>
 <td><p>Converts between bilby spin and lalsimulation spin conventions.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#ml4gw.waveforms.conversion.chirp_mass_and_mass_ratio_to_components" title="ml4gw.waveforms.conversion.chirp_mass_and_mass_ratio_to_components"><code class="xref py py-obj docutils literal notranslate"><span class="pre">chirp_mass_and_mass_ratio_to_components</span></code></a>(...)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ml4gw.waveforms.conversion.chirp_mass_and_mass_ratio_to_components" title="ml4gw.waveforms.conversion.chirp_mass_and_mass_ratio_to_components"><code class="xref py py-obj docutils literal notranslate"><span class="pre">chirp_mass_and_mass_ratio_to_components</span></code></a>(...)</p></td>
 <td><p>Compute component masses from chirp mass and mass ratio.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ml4gw.waveforms.conversion.precessing_to_lalsimulation_parameters" title="ml4gw.waveforms.conversion.precessing_to_lalsimulation_parameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">precessing_to_lalsimulation_parameters</span></code></a>(...)</p></td>
+<td><p>Add the component masses and lalsimulation spin parameters needed by precessing waveform approximants to a dictionary of bilby-convention parameters.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#ml4gw.waveforms.conversion.rotate_y" title="ml4gw.waveforms.conversion.rotate_y"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rotate_y</span></code></a>(angle, x, y, z)</p></td>
 <td><p></p></td>
@@ -160,6 +169,27 @@
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>eta</strong> (<em>Float</em><em>[</em><em>Tensor</em><em>, </em><em>'batch'</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ml4gw.waveforms.conversion.aligned_to_lalsimulation_parameters">
+<span class="sig-prename descclassname"><span class="pre">ml4gw.waveforms.conversion.</span></span><span class="sig-name descname"><span class="pre">aligned_to_lalsimulation_parameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.waveforms.conversion.aligned_to_lalsimulation_parameters" title="Link to this definition"></a></dt>
+<dd><p>Add the component masses and lalsimulation spin parameters
+needed by aligned-spin waveform approximants to a dictionary
+of parameters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parameters</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch']</span></code>]</span>) -- Dictionary with keys <code class="docutils literal notranslate"><span class="pre">chirp_mass</span></code>, <code class="docutils literal notranslate"><span class="pre">mass_ratio</span></code>,
+<code class="docutils literal notranslate"><span class="pre">chi1</span></code> and <code class="docutils literal notranslate"><span class="pre">chi2</span></code>. It is updated in place with
+<code class="docutils literal notranslate"><span class="pre">mass_1</span></code>, <code class="docutils literal notranslate"><span class="pre">mass_2</span></code> and <code class="docutils literal notranslate"><span class="pre">s1x</span></code> through <code class="docutils literal notranslate"><span class="pre">s2z</span></code></p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch']</span></code>]</span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The updated <code class="docutils literal notranslate"><span class="pre">parameters</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -200,6 +230,33 @@ and <a class="reference external" href="https://git.ligo.org/lscsoft/lalsuite/-/
 <li><p><strong>mass_ratio</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch']</span></code></span>) -- Tensor of mass ratio values, <code class="docutils literal notranslate"><span class="pre">m2</span> <span class="pre">/</span> <span class="pre">m1</span></code>,
 where m1 &gt;= m2, so that mass_ratio &lt;= 1</p></li>
 </ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ml4gw.waveforms.conversion.precessing_to_lalsimulation_parameters">
+<span class="sig-prename descclassname"><span class="pre">ml4gw.waveforms.conversion.</span></span><span class="sig-name descname"><span class="pre">precessing_to_lalsimulation_parameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f_ref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.waveforms.conversion.precessing_to_lalsimulation_parameters" title="Link to this definition"></a></dt>
+<dd><p>Add the component masses and lalsimulation spin parameters
+needed by precessing waveform approximants to a dictionary
+of bilby-convention parameters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parameters</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch']</span></code>]</span>) -- Dictionary with keys <code class="docutils literal notranslate"><span class="pre">chirp_mass</span></code>, <code class="docutils literal notranslate"><span class="pre">mass_ratio</span></code>,
+<code class="docutils literal notranslate"><span class="pre">inclination</span></code> (bilby's <code class="docutils literal notranslate"><span class="pre">theta_jn</span></code>), <code class="docutils literal notranslate"><span class="pre">phi_jl</span></code>,
+<code class="docutils literal notranslate"><span class="pre">tilt_1</span></code>, <code class="docutils literal notranslate"><span class="pre">tilt_2</span></code>, <code class="docutils literal notranslate"><span class="pre">phi_12</span></code>, <code class="docutils literal notranslate"><span class="pre">a_1</span></code> and <code class="docutils literal notranslate"><span class="pre">a_2</span></code>.
+It is updated in place with <code class="docutils literal notranslate"><span class="pre">mass_1</span></code>, <code class="docutils literal notranslate"><span class="pre">mass_2</span></code> and
+<code class="docutils literal notranslate"><span class="pre">s1x</span></code> through <code class="docutils literal notranslate"><span class="pre">s2z</span></code>, and its <code class="docutils literal notranslate"><span class="pre">inclination</span></code> is
+replaced by the lalsimulation inclination</p></li>
+<li><p><strong>f_ref</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) -- Reference frequency in Hz at which the spins are defined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch']</span></code>]</span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The updated <code class="docutils literal notranslate"><span class="pre">parameters</span></code></p>
 </dd>
 </dl>
 </dd></dl>

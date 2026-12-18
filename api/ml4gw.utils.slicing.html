@@ -50,6 +50,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../usage.html">Example Usage</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_tutorial.html">Tutorial on the basics of <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_lfi_tutorial.html">Tutorial on distribution approximation and posterior estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/ml4gw_bursts_and_plotting.html">Burst waveforms, injection, and visualization with <code class="docutils literal notranslate"><span class="pre">ml4gw</span></code></a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul class="current">
@@ -58,6 +59,7 @@
 <li class="toctree-l2"><a class="reference internal" href="ml4gw.utils.healpix.html">ml4gw.utils.healpix</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ml4gw.utils.interferometer.html">ml4gw.utils.interferometer</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">ml4gw.utils.slicing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ml4gw.utils.slicing.center_on_peak"><code class="docutils literal notranslate"><span class="pre">center_on_peak()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#ml4gw.utils.slicing.sample_kernels"><code class="docutils literal notranslate"><span class="pre">sample_kernels()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#ml4gw.utils.slicing.slice_kernels"><code class="docutils literal notranslate"><span class="pre">slice_kernels()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#ml4gw.utils.slicing.unfold_windows"><code class="docutils literal notranslate"><span class="pre">unfold_windows()</span></code></a></li>
@@ -101,17 +103,44 @@ windows.</p>
 <p class="rubric">Functions</p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#ml4gw.utils.slicing.sample_kernels" title="ml4gw.utils.slicing.sample_kernels"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample_kernels</span></code></a>(X, kernel_size[, N, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ml4gw.utils.slicing.center_on_peak" title="ml4gw.utils.slicing.center_on_peak"><code class="xref py py-obj docutils literal notranslate"><span class="pre">center_on_peak</span></code></a>(X[, channel])</p></td>
+<td><p>Circularly shift each batch element of <code class="docutils literal notranslate"><span class="pre">X</span></code> in time so that the peak absolute value of its <code class="docutils literal notranslate"><span class="pre">channel</span></code>-th channel lands on the center sample, <code class="docutils literal notranslate"><span class="pre">X.shape[-1]</span> <span class="pre">//</span> <span class="pre">2</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ml4gw.utils.slicing.sample_kernels" title="ml4gw.utils.slicing.sample_kernels"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample_kernels</span></code></a>(X, kernel_size[, N, ...])</p></td>
 <td><p>Randomly sample kernels from a single or multichannel timeseries</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#ml4gw.utils.slicing.slice_kernels" title="ml4gw.utils.slicing.slice_kernels"><code class="xref py py-obj docutils literal notranslate"><span class="pre">slice_kernels</span></code></a>(x, idx, kernel_size)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ml4gw.utils.slicing.slice_kernels" title="ml4gw.utils.slicing.slice_kernels"><code class="xref py py-obj docutils literal notranslate"><span class="pre">slice_kernels</span></code></a>(x, idx, kernel_size)</p></td>
 <td><p>Slice kernels from single or multichannel timeseries</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#ml4gw.utils.slicing.unfold_windows" title="ml4gw.utils.slicing.unfold_windows"><code class="xref py py-obj docutils literal notranslate"><span class="pre">unfold_windows</span></code></a>(x, window_size, stride[, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#ml4gw.utils.slicing.unfold_windows" title="ml4gw.utils.slicing.unfold_windows"><code class="xref py py-obj docutils literal notranslate"><span class="pre">unfold_windows</span></code></a>(x, window_size, stride[, ...])</p></td>
 <td><p>Unfold a timeseries into windows</p></td>
 </tr>
 </tbody>
 </table>
+<dl class="py function">
+<dt class="sig sig-object py" id="ml4gw.utils.slicing.center_on_peak">
+<span class="sig-prename descclassname"><span class="pre">ml4gw.utils.slicing.</span></span><span class="sig-name descname"><span class="pre">center_on_peak</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.utils.slicing.center_on_peak" title="Link to this definition"></a></dt>
+<dd><p>Circularly shift each batch element of <code class="docutils literal notranslate"><span class="pre">X</span></code> in time so that
+the peak absolute value of its <code class="docutils literal notranslate"><span class="pre">channel</span></code>-th channel lands on
+the center sample, <code class="docutils literal notranslate"><span class="pre">X.shape[-1]</span> <span class="pre">//</span> <span class="pre">2</span></code>. All channels of a batch
+element are shifted by the same amount, so that e.g. the plus
+and cross polarizations of a waveform stay aligned.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch</span> <span class="pre">channel</span> <span class="pre">time']</span></code></span>) -- Tensor of timeseries to center</p></li>
+<li><p><strong>channel</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) -- Channel whose peak is used to align each batch element</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float[Tensor,</span> <span class="pre">'batch</span> <span class="pre">channel</span> <span class="pre">time']</span></code></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The circularly shifted timeseries</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="ml4gw.utils.slicing.sample_kernels">
 <span class="sig-prename descclassname"><span class="pre">ml4gw.utils.slicing.</span></span><span class="sig-name descname"><span class="pre">sample_kernels</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">N</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_center_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coincident</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_idx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ml4gw.utils.slicing.sample_kernels" title="Link to this definition"></a></dt>

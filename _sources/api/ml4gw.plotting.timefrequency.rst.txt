@@ -1,0 +1,13 @@
+ml4gw.plotting.timefrequency
+============================
+
+.. automodule:: ml4gw.plotting.timefrequency
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      plot_qtransform
+      plot_spectrogram
+   
